@@ -310,7 +310,7 @@ std::optional<WebCore::IntSize> getDisplaySize(WebCore::IntSize originalSize, in
 
 bool isProtocolAllowed(const WTF::URL& url)
 {
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     // Other schemes load through the page's resource loader, which answers
     // the schemes the embedder handles and refuses the rest.
     if (url.isValid())

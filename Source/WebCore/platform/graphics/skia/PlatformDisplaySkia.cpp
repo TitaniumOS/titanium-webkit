@@ -64,7 +64,7 @@ WTF_IGNORE_WARNINGS_IN_THIRD_PARTY_CODE_END
 
 namespace WebCore {
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 #if CPU(X86) || CPU(X86_64)
 // On x86 ot x86_64 we need at least 8 samples for the antialiasing result to be similar
 // to non MSAA.
@@ -89,7 +89,7 @@ static sk_sp<const GrGLInterface> skiaGLInterface()
 #else
             GrGLInterfaces::MakeEGL();
 #endif
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
         // Frames read in place through these go with GPU resets on some
         // drivers, so Skia takes the copying path it takes where they are missing.
         if (made) {
@@ -382,7 +382,7 @@ private:
 
 GLContext* PlatformDisplay::skiaGLContext()
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE) || (PLATFORM(PLAYSTATION) && !USE(COORDINATED_GRAPHICS))
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE) || (PLATFORM(PLAYSTATION) && !USE(COORDINATED_GRAPHICS))
     if (!s_skiaGLContext) {
         s_skiaGLContext = SkiaGLContext::create(*this);
         m_skiaGLContexts.add(*s_skiaGLContext);

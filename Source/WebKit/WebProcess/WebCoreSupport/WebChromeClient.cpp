@@ -293,7 +293,7 @@ void WebChromeClient::unfocus()
         page->send(Messages::WebPageProxy::SetFocus(false, std::nullopt));
 }
 
-#if PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 
 void WebChromeClient::elementDidFocus(Element& element, const FocusOptions& options)
 {
@@ -335,7 +335,7 @@ void WebChromeClient::focusedSelectElementDidChangeOptions(const WebCore::HTMLSe
 
 #endif
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 
 void WebChromeClient::focusedElementDidChangeReadOnly(Element& element)
 {
@@ -2191,7 +2191,7 @@ void WebChromeClient::setMockWebAuthenticationConfiguration(const MockWebAuthent
 }
 #endif
 
-#if PLATFORM(CUTEFISH) || PLATFORM(PLAYSTATION)
+#if PLATFORM(TITANIUM) || PLATFORM(PLAYSTATION)
 void WebChromeClient::postAccessibilityNotification(WebCore::AccessibilityObject&, WebCore::AXNotification)
 {
     notImplemented();

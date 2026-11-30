@@ -48,7 +48,7 @@ XRQuadLayer::~XRQuadLayer() = default;
 
 void XRQuadLayer::fillInTypeSpecificDeviceLayerData(PlatformXR::DeviceLayer& layerData) const
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     layerData.quadLayerData = {
         .worldSize = m_worldSize,
         .poseInLocalSpace = poseInLocalSpace(),

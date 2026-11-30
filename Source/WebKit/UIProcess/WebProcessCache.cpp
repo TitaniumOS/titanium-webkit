@@ -168,7 +168,7 @@ bool WebProcessCache::addProcess(Ref<CachedProcess>&& cachedProcess)
     if (!canCacheProcess(process))
         return false;
 
-#if PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
         cachedProcess->startSuspensionTimer();
 #endif
 
@@ -465,7 +465,7 @@ Ref<WebProcessCache::CachedProcess> WebProcessCache::CachedProcess::create(Ref<W
 WebProcessCache::CachedProcess::CachedProcess(Ref<WebProcessProxy>&& process, Seconds cachedProcessEvictionDelay)
     : m_process(WTF::move(process))
     , m_evictionTimer(RunLoop::mainSingleton(), "WebProcessCache::CachedProcess::EvictionTimer"_s, this, &CachedProcess::evictionTimerFired)
-#if PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     , m_suspensionTimer(RunLoop::mainSingleton(), "WebProcessCache::CachedProcess::SuspensionTimer"_s, this, &CachedProcess::suspensionTimerFired)
 #endif
 {
@@ -486,7 +486,7 @@ WebProcessCache::CachedProcess::~CachedProcess()
     ASSERT(!m_process->suspendedPageCount());
 
     RefPtr process = m_process;
-#if PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     if (isSuspended())
         process->platformResumeProcess();
 #endif
@@ -499,7 +499,7 @@ Ref<WebProcessProxy> WebProcessCache::CachedProcess::takeProcess()
     ASSERT(m_process);
     m_evictionTimer.stop();
     RefPtr process = m_process;
-#if PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     if (isSuspended())
         process->platformResumeProcess();
     else
@@ -525,7 +525,7 @@ void WebProcessCache::CachedProcess::evictionTimerFired()
     process->processPool().webProcessCache().removeProcess(*process, ShouldShutDownProcess::Yes);
 }
 
-#if PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 void WebProcessCache::CachedProcess::startSuspensionTimer()
 {
     ASSERT(m_process);

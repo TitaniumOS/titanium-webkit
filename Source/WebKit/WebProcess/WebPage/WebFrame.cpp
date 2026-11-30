@@ -146,7 +146,7 @@
 #include <WebCore/LegacyWebArchive.h>
 #endif
 
-#if !PLATFORM(CUTEFISH)
+#if !PLATFORM(TITANIUM)
 #include "WebEventFactory.h"
 #endif
 

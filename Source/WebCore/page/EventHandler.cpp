@@ -3404,7 +3404,7 @@ bool EventHandler::dispatchMouseEvent(const AtomString& eventType, Node* targetN
     if (!element && m_lastScrollbarUnderMouse)
         return false;
 
-#if (!PLATFORM(CUTEFISH) && !PLATFORM(GTK) && !PLATFORM(WPE))
+#if (!PLATFORM(TITANIUM) && !PLATFORM(GTK) && !PLATFORM(WPE))
     // This is a workaround related to :focus-visible (see webkit.org/b/236782).
     // Form control elements are not mouse focusable on some platforms (see HTMLFormControlElement::isMouseFocusable())
     // which makes us behave differently than other browsers when a button is clicked,
@@ -5035,7 +5035,7 @@ bool EventHandler::defaultKeyboardScrollEventHandler(KeyboardEvent& event, Scrol
 
 void EventHandler::defaultPageUpDownEventHandler(KeyboardEvent& event)
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(WIN)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(WIN)
     ASSERT(event.type() == eventNames().keydownEvent);
 
     if (event.ctrlKey() || event.metaKey() || event.altKey() || event.shiftKey())
@@ -5051,7 +5051,7 @@ void EventHandler::defaultPageUpDownEventHandler(KeyboardEvent& event)
 
 void EventHandler::defaultHomeEndEventHandler(KeyboardEvent& event)
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(WIN)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(WIN)
     ASSERT(event.type() == eventNames().keydownEvent);
 
     if (event.ctrlKey() || event.metaKey() || event.altKey() || event.shiftKey())
@@ -5243,7 +5243,7 @@ bool EventHandler::shouldUseSmoothKeyboardScrollingForFocusedScrollableArea()
     if (scrollableArea->scrollAnimator().usesScrollSnap())
         return false;
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     if (!m_frame->settings().asyncFrameScrollingEnabled())
         return false;
 #endif
@@ -5574,7 +5574,7 @@ Expected<bool, RemoteFrameGeometryTransformer> EventHandler::handleTouchEvent(co
         if (!targetFrame)
             continue;
 
-#if PLATFORM(CUTEFISH) || PLATFORM(WPE) || PLATFORM(GTK)
+#if PLATFORM(TITANIUM) || PLATFORM(WPE) || PLATFORM(GTK)
         RefPtr<EventTarget> pointerTarget = touchTarget;
 
         if (pointState != PlatformTouchPoint::TouchPressed) {

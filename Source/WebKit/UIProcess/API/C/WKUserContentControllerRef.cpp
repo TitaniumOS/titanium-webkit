@@ -39,7 +39,7 @@
 #include "WebScriptMessageHandler.h"
 #include "WebUserContentControllerProxy.h"
 
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
 #include "WKContentWorld.h"
 #include "WKContentWorldNames.h"
 #endif
@@ -119,7 +119,7 @@ void WKUserContentControllerAddScriptMessageHandler(WKUserContentControllerRef u
     protect(toImpl(userContentController))->addUserScriptMessageHandler(handler);
 }
 
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
 void WKUserContentControllerAddScriptMessageHandlerInWorld(WKUserContentControllerRef userContentController, WKStringRef wkName, WKStringRef world, WKScriptMessageHandlerCallback callback, const void* context)
 {
     String name = toWTFString(wkName);

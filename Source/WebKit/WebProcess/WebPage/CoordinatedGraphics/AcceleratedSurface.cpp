@@ -62,7 +62,7 @@ WTF_IGNORE_WARNINGS_IN_THIRD_PARTY_CODE_BEGIN
 #include <skia/gpu/ganesh/gl/GrGLBackendSurface.h>
 WTF_IGNORE_WARNINGS_IN_THIRD_PARTY_CODE_END
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
 #include "AcceleratedBackingStoreMessages.h"
 #include "AcceleratedSurfaceMessages.h"
 #include <WebCore/DMABufBuffer.h>
@@ -127,7 +127,7 @@ AcceleratedSurface::AcceleratedSurface(WebPage& webPage, Function<void()>&& fram
     , m_useSkia(useSkia)
     , m_id(generateID())
     , m_renderingPurpose(renderingPurpose)
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
     , m_hardwareAccelerationEnabled(webPage.corePage()->settings().hardwareAccelerationEnabled())
 #endif
     , m_backgroundColor(webPage.backgroundColor())
@@ -185,7 +185,7 @@ void AcceleratedSurface::RenderTarget::createSkiaSurfaceForFramebuffer(unsigned 
     m_skiaSurface = SkSurfaces::WrapBackendRenderTarget(display.skiaGrContext(), backendRenderTarget, origin, kRGBA_8888_SkColorType, SkColorSpace::MakeSRGB(), &properties);
 }
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
 WTF_MAKE_TZONE_ALLOCATED_IMPL(AcceleratedSurface::RenderTargetShareableBuffer);
 
 AcceleratedSurface::RenderTargetShareableBuffer::RenderTargetShareableBuffer(AcceleratedSurface& surface, const IntSize& size)
@@ -525,7 +525,7 @@ AcceleratedSurface::RenderTargetTexture::RenderTargetTexture(AcceleratedSurface&
 
 AcceleratedSurface::RenderTargetTexture::~RenderTargetTexture() = default;
 
-#endif // PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#endif // PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
 
 #if USE(WPE_RENDERER)
 std::unique_ptr<AcceleratedSurface::RenderTarget> AcceleratedSurface::RenderTargetWPEBackend::create(AcceleratedSurface& surface, const IntSize& initialSize, UnixFileDescriptor&& hostFD)
@@ -603,7 +603,7 @@ void AcceleratedSurface::RenderTargetWPEBackend::didRenderFrame()
 AcceleratedSurface::SwapChain::SwapChain(AcceleratedSurface& surface)
     : m_surface(surface)
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
     if (!m_surface->hardwareAccelerationEnabled()) {
         m_type = Type::SharedMemory;
         return;
@@ -612,7 +612,7 @@ AcceleratedSurface::SwapChain::SwapChain(AcceleratedSurface& surface)
 
     auto& display = PlatformDisplay::sharedDisplay();
     switch (display.type()) {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
     case PlatformDisplay::Type::Surfaceless:
         if (display.eglExtensions().MESA_image_dma_buf_export && WebProcess::singleton().rendererBufferTransportMode().contains(RendererBufferTransportMode::Hardware))
             m_type = Type::Texture;
@@ -641,7 +641,7 @@ AcceleratedSurface::SwapChain::SwapChain(AcceleratedSurface& surface)
     case PlatformDisplay::Type::GBM:
 #endif
         break;
-#endif // PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#endif // PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
 #if USE(WPE_RENDERER)
     case PlatformDisplay::Type::WPE:
         m_type = Type::WPEBackend;
@@ -659,7 +659,7 @@ AcceleratedSurface::SwapChain::SwapChain(AcceleratedSurface& surface)
     }
 }
 
-#if (PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)) && (USE(GBM) || OS(ANDROID))
+#if (PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)) && (USE(GBM) || OS(ANDROID))
 void AcceleratedSurface::SwapChain::setupBufferFormat()
 {
     if (m_type != Type::EGLImage)
@@ -758,7 +758,7 @@ bool AcceleratedSurface::SwapChain::resize(const IntSize& size)
 
 bool AcceleratedSurface::SwapChain::handleBufferFormatChangeIfNeeded()
 {
-#if (PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)) && (USE(GBM) || OS(ANDROID))
+#if (PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)) && (USE(GBM) || OS(ANDROID))
     if (m_type == Type::EGLImage) {
         Locker locker { m_bufferFormatLock };
         if (m_bufferFormatChanged) {
@@ -774,7 +774,7 @@ bool AcceleratedSurface::SwapChain::handleBufferFormatChangeIfNeeded()
 std::unique_ptr<AcceleratedSurface::RenderTarget> AcceleratedSurface::SwapChain::createTarget() const
 {
     switch (m_type) {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
 #if USE(GBM) || OS(ANDROID)
     case Type::EGLImage: {
         Locker locker { m_bufferFormatLock };
@@ -938,7 +938,7 @@ bool AcceleratedSurface::shouldPaintMirrored() const
     switch (m_swapChain.type()) {
     case SwapChain::Type::Invalid:
         return false;
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
     case SwapChain::Type::Texture:
 #if USE(GBM) || OS(ANDROID)
     case SwapChain::Type::EGLImage:
@@ -994,7 +994,7 @@ void AcceleratedSurface::visibilityDidChange(bool isVisible)
     });
 }
 
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
 // What the page's root paints: its background, or the body's it takes, over
 // the canvas colour of the page's colour scheme.
 static Color rootBackgroundColor(WebPage& webPage)
@@ -1020,7 +1020,7 @@ void AcceleratedSurface::backgroundColorDidChange()
     ASSERT(RunLoop::isMain());
     Ref webPage = m_webPage;
     const auto& color = webPage->backgroundColor();
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     std::optional<Color> underPage;
     if (RefPtr page = webPage->corePage()) {
         auto underPageColor = page->underPageBackgroundColorOverride();
@@ -1035,7 +1035,7 @@ void AcceleratedSurface::backgroundColorDidChange()
     {
         Locker locker { m_backgroundColorLock };
         m_backgroundColor = color;
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
         m_underPageBackgroundColor = underPage;
 #endif
     }
@@ -1043,7 +1043,7 @@ void AcceleratedSurface::backgroundColorDidChange()
     if (isOpaque == wasOpaque)
         return;
 
-#if (PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)) && (USE(GBM) || OS(ANDROID))
+#if (PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)) && (USE(GBM) || OS(ANDROID))
     m_swapChain.setupBufferFormat();
 #endif
 }
@@ -1065,7 +1065,7 @@ void AcceleratedSurface::didCreateCompositingRunLoop(RunLoop& runLoop)
 #if USE(GLIB_EVENT_LOOP)
     m_releaseUnusedBuffersTimer->setPriority(RunLoopSourcePriority::ReleaseUnusedResourcesTimer);
 #endif
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
     WebProcess::singleton().parentProcessConnection()->addMessageReceiver(runLoop, *this, Messages::AcceleratedSurface::messageReceiverName(), m_id);
 #endif
 }
@@ -1094,7 +1094,7 @@ void AcceleratedSurface::willDestroyCompositingRunLoop()
             semaphore.wait();
         }
     }
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
     WebProcess::singleton().parentProcessConnection()->removeMessageReceiver(Messages::AcceleratedSurface::messageReceiverName(), m_id);
 #endif
 }
@@ -1164,7 +1164,7 @@ std::optional<SkColor> AcceleratedSurface::skiaClearColor(const OptionSet<WebCor
     if (backgroundColor && !backgroundColor->isOpaque())
         return SK_ColorTRANSPARENT;
 
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     // Frames come before the page paints anything, and the embedder shows
     // them all; an uncleared one would show the buffer's previous contents.
     // What lies outside the document, such as the area under obscured
@@ -1202,12 +1202,12 @@ void AcceleratedSurface::clear(const OptionSet<WebCore::CompositionReason>& reas
     }
 
     bool clearsToBackground = reasons.contains(CompositionReason::AsyncScrolling);
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     clearsToBackground = true;
 #endif
     if (clearsToBackground) {
         auto clearColor = backgroundColor;
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
         {
             Locker locker { m_backgroundColorLock };
             if (m_underPageBackgroundColor)
@@ -1225,7 +1225,7 @@ void AcceleratedSurface::clear(const OptionSet<WebCore::CompositionReason>& reas
 
 void AcceleratedSurface::didRenderFrame(TargetContents targetContents)
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     TraceScope traceScope(WaitForCompositionCompletionStart, WaitForCompositionCompletionEnd);
 #endif
 
@@ -1265,7 +1265,7 @@ const std::optional<Damage>& AcceleratedSurface::renderTargetDamage()
 }
 #endif
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
 void AcceleratedSurface::releaseBuffer(uint64_t targetID, UnixFileDescriptor&& releaseFence)
 {
 #if USE(WPE_RENDERER)

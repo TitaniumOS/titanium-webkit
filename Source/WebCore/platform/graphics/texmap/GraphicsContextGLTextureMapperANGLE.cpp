@@ -63,7 +63,7 @@
 #include "GraphicsContextGLTextureMapperGBM.h"
 #endif
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 #include "GLFence.h"
 #endif
 

@@ -125,7 +125,7 @@
 #include "WebContextMenuItem.h"
 #endif
 
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
 #include "WKContentWorld.h"
 #include "WKContentWorldNames.h"
 #endif
@@ -2853,7 +2853,7 @@ void WKPageCallAsyncJavaScriptWithoutUserGesture(WKPageRef page, WKStringRef scr
     callAsyncJavaScript(false, page, script, arguments, frame, API::ContentWorld::pageContentWorldSingleton(), context, callback);
 }
 
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
 void WKPageEvaluateJavaScriptInFrameInWorld(WKPageRef pageRef, WKFrameInfoRef frame, WKStringRef script, WKStringRef world, void* context, WKPageEvaluateJavaScriptFunction callback)
 {
     CRASH_IF_SUSPENDED;

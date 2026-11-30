@@ -142,7 +142,7 @@ void WebUserContentController::addContentWorldIfNecessary(const ContentWorldData
         return;
 
     auto addResult = worldMap().ensure(world.identifier, [&] {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
         // The GLib API doesn't allow to create script worlds from the UI process. We need to
         // use the existing world created by the web extension if any. The world name is used
         // as the identifier.

@@ -80,7 +80,7 @@ void XREquirectLayer::setLowerVerticalAngle(float angle)
 
 void XREquirectLayer::fillInTypeSpecificDeviceLayerData(PlatformXR::DeviceLayer& layerData) const
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     layerData.equirectLayerData = {
         .radius = m_radius,
         .centralHorizontalAngle = m_centralHorizontalAngle,

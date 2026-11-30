@@ -30,7 +30,7 @@
 
 #if PLATFORM(GTK)
 #define AUDIO_GRESOURCE_PATH "/org/webkitgtk/resources/audio"
-#elif PLATFORM(WPE) || PLATFORM(CUTEFISH)
+#elif PLATFORM(WPE) || PLATFORM(TITANIUM)
 #define AUDIO_GRESOURCE_PATH "/org/webkitwpe/resources/audio"
 #endif
 

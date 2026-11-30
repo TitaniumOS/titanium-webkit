@@ -610,7 +610,7 @@ static bool shouldPaintBoundsRect(const IntRect& bounds, const Vector<IntRect, 1
     return wastedSpace <= wastedSpaceThreshold;
 }
 
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
 // What lies outside the document, such as the area under obscured content
 // insets, shows the under-page colour, as the composited surface clears it.
 static void fillOutsideDocument(WebPage& webPage, GraphicsContext& context, const Vector<IntRect>& rects)
@@ -696,7 +696,7 @@ void DrawingAreaCoordinatedGraphics::display(UpdateInfo& updateInfo)
             webPage->drawRect(*graphicsContext, rect);
         updateInfo.updateRects.append(rect);
     }
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     if (graphicsContext)
         fillOutsideDocument(webPage, *graphicsContext, rects);
 #endif

@@ -50,7 +50,7 @@ OBJC_CLASS NSString;
 OBJC_CLASS NSArray;
 #endif
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 #include "SelectionData.h"
 #endif
 
@@ -102,7 +102,7 @@ struct PasteboardWebContent {
     HashMap<WebCore::FrameIdentifier, Ref<WebCore::LegacyWebArchive>> localFrameArchives;
     Vector<WebCore::FrameIdentifier> remoteFrameIdentifiers;
 #endif
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(HAIKU)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(HAIKU)
     String contentOrigin;
     bool canSmartCopyOrDelete;
     String text;
@@ -119,7 +119,7 @@ struct PasteboardURL {
 #if PLATFORM(MAC)
     String userVisibleForm;
 #endif
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(HAIKU)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(HAIKU)
     String markup;
 #endif
 };
@@ -133,7 +133,7 @@ struct PasteboardImage {
 #if !PLATFORM(WIN)
     PasteboardURL url;
 #endif
-#if !(PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(WIN))
+#if !(PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(WIN))
     RefPtr<SharedBuffer> resourceData;
     String resourceMIMEType;
     Vector<std::pair<String, RefPtr<WebCore::SharedBuffer>>> clientTypesAndData;
@@ -156,7 +156,7 @@ class PasteboardWebContentReader {
 public:
     virtual ~PasteboardWebContentReader() = default;
 
-#if PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     virtual bool readFilePath(const String&, PresentationSize preferredPresentationSize = { }, const String& contentType = { }) = 0;
     virtual bool readFilePaths(const Vector<String>&) = 0;
     virtual bool readHTML(const String&) = 0;
@@ -200,7 +200,7 @@ public:
     explicit Pasteboard(std::unique_ptr<PasteboardContext>&&);
     virtual ~Pasteboard();
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     explicit Pasteboard(std::unique_ptr<PasteboardContext>&&, const String& name);
 #if ENABLE(DRAG_SUPPORT)
     explicit Pasteboard(std::unique_ptr<PasteboardContext>&&, SelectionData&);
@@ -269,7 +269,7 @@ public:
     void writeSelection(const std::optional<SimpleRange>&, bool canSmartCopyOrDelete, LocalFrame&, ShouldSerializeSelectedTextForDataTransfer = DefaultSelectedTextType); // FIXME: Layering violation.
 #endif
 
-#if (PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)) && ENABLE(DRAG_SUPPORT)
+#if (PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)) && ENABLE(DRAG_SUPPORT)
     const SelectionData& selectionData() const;
 #endif
 #if PLATFORM(GTK)
@@ -298,7 +298,7 @@ public:
     const PasteboardCustomData& readCustomData();
 #endif
 
-#if PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     int64_t changeCount() const;
 #else
     int64_t changeCount() const { return 0; }
@@ -306,7 +306,7 @@ public:
 
 #if PLATFORM(COCOA)
     const String& name() const LIFETIME_BOUND { return m_pasteboardName; }
-#elif PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#elif PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     const String& name() const LIFETIME_BOUND { return m_name; }
 #else
     const String& name() const { return emptyString(); }
@@ -368,11 +368,11 @@ private:
 
     std::unique_ptr<PasteboardContext> m_context;
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     std::optional<SelectionData> m_selectionData;
 #endif
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     String m_name;
     int64_t m_changeCount { 0 };
 #endif
@@ -408,7 +408,7 @@ inline constexpr ASCIILiteral WebURLNamePboardType { "public.url-name"_s };
 inline constexpr ASCIILiteral WebURLsWithTitlesPboardType { "WebURLsWithTitlesPboardType"_s };
 #endif
 
-#if !PLATFORM(CUTEFISH) && !PLATFORM(GTK) && !PLATFORM(WPE)
+#if !PLATFORM(TITANIUM) && !PLATFORM(GTK) && !PLATFORM(WPE)
 
 inline Pasteboard::~Pasteboard() = default;
 

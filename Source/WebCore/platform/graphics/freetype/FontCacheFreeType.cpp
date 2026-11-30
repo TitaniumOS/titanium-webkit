@@ -43,7 +43,7 @@
 #include <wtf/HashMap.h>
 #include <wtf/text/CString.h>
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || (PLATFORM(WPE) && ENABLE(WPE_PLATFORM))
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || (PLATFORM(WPE) && ENABLE(WPE_PLATFORM))
 #include "SystemSettings.h"
 #endif
 
@@ -214,7 +214,7 @@ static String getFamilyNameStringFromFamily(const String& family)
     if (family == *familyNamesData->at(FamilyNamesIndex::MathFamily))
         return "math"_s;
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || (PLATFORM(WPE) && ENABLE(WPE_PLATFORM))
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || (PLATFORM(WPE) && ENABLE(WPE_PLATFORM))
     if (family == *familyNamesData->at(FamilyNamesIndex::SystemUiFamily) || family == "-webkit-system-font"_s)
         return SystemSettings::singleton().defaultSystemFont();
 #endif

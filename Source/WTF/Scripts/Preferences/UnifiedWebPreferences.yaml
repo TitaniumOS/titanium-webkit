@@ -663,7 +663,7 @@ AsyncClipboardAPIEnabled:
     WebKitLegacy:
       default: false
     WebKit:
-      "PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)" : true
+      "PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)" : true
       default: false
     WebCore:
       default: false
@@ -1264,7 +1264,7 @@ CSSFontVariantEmojiEnabled:
     WebKitLegacy:
       default: false
     WebKit:
-      "PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
     WebCore:
       default: false
@@ -1677,7 +1677,7 @@ CSSTextTransformMathAutoEnabled:
     WebKitLegacy:
       default: false
     WebKit:
-      "PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
     WebCore:
       default: false
@@ -2302,7 +2302,7 @@ CoreMathMLEnabled:
     WebKitLegacy:
       default: false
     WebKit:
-      "PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
     WebCore:
       default: false
@@ -2361,7 +2361,7 @@ CustomPasteboardDataEnabled:
     WebKitLegacy:
       default: false
     WebKit:
-      "PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(WIN)": true
+      "PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(WIN)": true
       default: false
 
 DOMAudioSessionEnabled:
@@ -2404,7 +2404,7 @@ DOMPasteAccessRequestsEnabled:
     WebKitLegacy:
       default: false
     WebKit:
-      "PLATFORM(IOS) || PLATFORM(MAC) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(VISION)": true
+      "PLATFORM(IOS) || PLATFORM(MAC) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(VISION)": true
       default: false
     WebCore:
       default: false
@@ -2502,7 +2502,7 @@ DataTransferItemsEnabled:
     WebKitLegacy:
       default: true
     WebKit:
-      "PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(WIN)": true
+      "PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(WIN)": true
       default: false
     WebCore:
       default: false
@@ -2747,7 +2747,7 @@ DirectoryUploadEnabled:
     WebKitLegacy:
       default: false
     WebKit:
-      "PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
     WebCore:
       default: false
@@ -2910,7 +2910,7 @@ EncryptedMediaAPIEnabled:
     WebKitLegacy:
       default: false
     WebKit:
-      "PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": false
+      "PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": false
       default: true
     WebCore:
       default: false
@@ -3463,10 +3463,10 @@ FullScreenEnabled:
     WebKitLegacy:
       default: false
     WebKit:
-      "PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
     WebCore:
-      "PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
   sharedPreferenceForWebProcess: true
 
@@ -3807,7 +3807,7 @@ HardwareAccelerationEnabled:
   status: internal
   humanReadableName: "Hardware acceleration"
   humanReadableDescription: "Enable hardware acceleration"
-  condition: PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+  condition: PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
   defaultValue:
     WebKitLegacy:
       default: true
@@ -3838,7 +3838,7 @@ HiddenPageCSSAnimationSuspensionEnabled:
     WebKitLegacy:
       default: true
     WebKit:
-      "PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK)": true
+      "PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK)": true
       default: false
     WebCore:
       default: false
@@ -3866,7 +3866,7 @@ HiddenPageDOMTimerThrottlingEnabled:
     WebKitLegacy:
       default: false
     WebKit:
-      "PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK)": true
+      "PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK)": true
       default: false
     WebCore:
       default: false
@@ -4788,7 +4788,7 @@ JavaScriptCanOpenWindowsAutomatically:
       "PLATFORM(IOS_FAMILY)": false
       default: true
     WebKit:
-      "PLATFORM(IOS_FAMILY) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": false
+      "PLATFORM(IOS_FAMILY) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": false
       default: true
     WebCore:
       default: false
@@ -5023,7 +5023,7 @@ LegacyWebRTCOfferOptionsEnabled:
     WebKitLegacy:
       default: false
     WebKit:
-      "PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
     WebCore:
       default: false
@@ -5598,10 +5598,10 @@ MediaDevicesEnabled:
     WebKitLegacy:
       default: false
     WebKit:
-      "PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
     WebCore:
-      "PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
   disableInLockdownMode: true
 
@@ -6171,10 +6171,10 @@ NavigationAPIEnabled:
     WebKitLegacy:
       default: false
     WebKit:
-      "PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
     WebCore:
-      "PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
 
 NavigatorUserAgentDataJavaScriptAPIEnabled:
@@ -6351,10 +6351,10 @@ OffscreenCanvasEnabled:
       "PLATFORM(COCOA)": true
       default: false
     WebKit:
-      "PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
     WebCore:
-      "PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
 
 OffscreenCanvasInWorkersEnabled:
@@ -6369,10 +6369,10 @@ OffscreenCanvasInWorkersEnabled:
       "PLATFORM(COCOA)": true
       default: false
     WebKit:
-      "PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
     WebCore:
-      "PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
 
 OpenPseudoClassEnabled:
@@ -6499,7 +6499,7 @@ PDFJSViewerEnabled:
     WebKitLegacy:
       default: false
     WebKit:
-      "PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
     WebCore:
       default: false
@@ -6675,7 +6675,7 @@ PermissionsAPIEnabled:
     WebKitLegacy:
       default: false
     WebKit:
-      "PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(WIN)" : true
+      "PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(WIN)" : true
       default: false
     WebCore:
       default: false
@@ -6940,7 +6940,7 @@ PropagateDamagingInformation:
      WebKitLegacy:
        default: false
      WebKit:
-       "PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+       "PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
        default: false
      WebCore:
        default: false
@@ -7542,11 +7542,11 @@ ScrollAnimatorEnabled:
   defaultValue:
     WebKitLegacy:
       "PLATFORM(MAC)": WebKit::defaultScrollAnimatorEnabled()
-      "PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
     WebKit:
       "PLATFORM(MAC)": WebKit::defaultScrollAnimatorEnabled()
-      "PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
     WebCore:
       default: false
@@ -8063,7 +8063,7 @@ ShouldPrintBackgrounds:
       default: false
     WebKit:
       "PLATFORM(IOS_FAMILY)": WebKit::defaultShouldPrintBackgrounds()
-      "PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
     WebCore:
       default: false
@@ -8076,10 +8076,10 @@ ShouldRespectImageOrientation:
       "PLATFORM(IOS_FAMILY)": true
       default: false
     WebKit:
-      "PLATFORM(IOS_FAMILY) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(IOS_FAMILY) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
     WebCore:
-      "PLATFORM(IOS_FAMILY) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(IOS_FAMILY) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
 
 ShouldRestrictBaseURLSchemes:
@@ -8634,7 +8634,7 @@ TabsToLinks:
     WebKitLegacy:
       default: false
     WebKit:
-      "PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
 
 TargetTextPseudoElementEnabled:
@@ -9099,7 +9099,7 @@ UnifyDamagedRegions:
      WebKitLegacy:
        default: false
      WebKit:
-       "PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+       "PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
        default: false
      WebCore:
        default: false
@@ -9199,7 +9199,7 @@ UseDamagingInformationForCompositing:
     WebKitLegacy:
       default: false
     WebKit:
-      "PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)": true
+      "PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)": true
       default: false
     WebCore:
       default: false
@@ -9211,7 +9211,7 @@ UseGPUProcessForCanvasRenderingEnabled:
   humanReadableName: "GPU Process: Canvas Rendering"
   humanReadableDescription: "Enable canvas rendering in GPU Process"
   webcoreBinding: none
-  condition: ENABLE(GPU_PROCESS) && !(PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE))
+  condition: ENABLE(GPU_PROCESS) && !(PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE))
   exposed: [ WebKit ]
   defaultValue:
     WebKit:
@@ -9345,7 +9345,7 @@ UseSkiaForComposition:
   status: internal
   humanReadableName: "Use Skia for composition"
   humanReadableDescription: "Use Skia instead of TextureMapper for layer composition"
-  condition: PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+  condition: PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
   defaultValue:
     WebKitLegacy:
       default: false

@@ -74,7 +74,7 @@ void AuxiliaryProcess::didClose(IPC::Connection&)
 {
 // Stop the run loop for GTK and WPE to ensure a normal exit, since stopRunLoop()
 // releases resources like EGL displays before the process exits.
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     stopRunLoop();
 #else
     terminateProcess(EXIT_SUCCESS);

@@ -30,8 +30,8 @@
 #include <WebKit/WKDeclarationSpecifiers.h>
 #include <stdint.h>
 
-#if defined(BUILDING_CUTEFISH__) || (defined(__linux__) && !defined(BUILDING_GTK__) && !defined(BUILDING_WPE__))
-#include <WebKit/WKBaseCutefish.h>
+#if defined(BUILDING_TITANIUM__) || (defined(__linux__) && !defined(BUILDING_GTK__) && !defined(BUILDING_WPE__))
+#include <WebKit/WKBaseTitanium.h>
 #elif defined(BUILDING_GTK__)
 #include <WebKit/WKBaseGtk.h>
 #elif defined(BUILDING_WPE__)

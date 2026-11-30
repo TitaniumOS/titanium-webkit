@@ -54,7 +54,7 @@ void XRCubeLayer::setOrientation(DOMPointReadOnly& orientation)
 
 void XRCubeLayer::fillInTypeSpecificDeviceLayerData(PlatformXR::DeviceLayer& layerData) const
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     layerData.cubeLayerData = {
         .orientation = {
             static_cast<float>(m_orientation->x()),

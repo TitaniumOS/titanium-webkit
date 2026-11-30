@@ -76,7 +76,7 @@
 #include "WebExtensionControllerParameters.h"
 #endif
 
-#if (PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)) && (USE(GBM) || OS(ANDROID))
+#if (PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)) && (USE(GBM) || OS(ANDROID))
 #include "RendererBufferFormat.h"
 #endif
 
@@ -361,7 +361,7 @@ struct WebPageCreationParameters {
     SandboxExtension::Handle machBootstrapHandle { };
 #endif
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 #if USE(GBM) || OS(ANDROID)
     Vector<RendererBufferFormat> preferredBufferFormats { };
 #endif

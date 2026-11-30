@@ -86,7 +86,7 @@ WebEventType NODELETE kit(WebCore::PlatformEvent::Type);
 OptionSet<WebCore::PlatformEvent::Modifier> platform(OptionSet<WebEventModifier>);
 OptionSet<WebKit::WebEventModifier> NODELETE kit(OptionSet<WebCore::PlatformEvent::Modifier>);
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE) || USE(LIBWPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE) || USE(LIBWPE)
 MonotonicTime monotonicTimeForEventTimeInMilliseconds(uint64_t);
 #endif
 

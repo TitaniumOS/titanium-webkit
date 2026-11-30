@@ -26,7 +26,7 @@
 #include "config.h"
 #include "WebContentReader.h"
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 #include "Blob.h"
 #include "BlobURL.h"
 #include "DOMURL.h"
@@ -111,4 +111,4 @@ bool WebContentMarkupReader::readHTML(const String& string)
 
 } // namespace WebCore
 
-#endif // PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#endif // PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)

@@ -21,7 +21,7 @@
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 using WebCore::SystemSettings::State = WebCore::SystemSettingsState;
 #endif
 
@@ -123,7 +123,7 @@ using WebCore::SystemSettings::State = WebCore::SystemSettingsState;
     HashMap<String, bool> mediaSourceTypesSupported;
 #endif
 
-#if PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || (PLATFORM(WPE) && ENABLE(WPE_PLATFORM))
+#if PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || (PLATFORM(WPE) && ENABLE(WPE_PLATFORM))
     WebCore::ScreenProperties screenProperties;
 #endif
 
@@ -179,7 +179,7 @@ using WebCore::SystemSettings::State = WebCore::SystemSettingsState;
     WebCore::DRMDevice drmDevice;
 #endif
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     OptionSet<WebKit::RendererBufferTransportMode> rendererBufferTransportMode;
     WebCore::SystemSettings::State systemSettings;
     std::optional<WTF::MemoryPressureHandler::Configuration> memoryPressureHandlerConfiguration;

@@ -26,7 +26,7 @@
 #include "config.h"
 #include "Pasteboard.h"
 
-#if PLATFORM(CUTEFISH) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(WPE)
 #include "DragData.h"
 #include "PasteboardStrategy.h"
 #include "PlatformStrategies.h"
@@ -47,4 +47,4 @@ void Pasteboard::read(PasteboardPlainText& text, PlainTextURLReadingPolicy, std:
 
 } // namespace WebCore
 
-#endif // PLATFORM(CUTEFISH) || PLATFORM(WPE)
+#endif // PLATFORM(TITANIUM) || PLATFORM(WPE)

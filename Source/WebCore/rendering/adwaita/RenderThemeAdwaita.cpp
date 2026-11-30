@@ -56,7 +56,7 @@
 #include <wtf/FileSystem.h>
 #endif
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 #include "SystemSettings.h"
 #endif
 
@@ -467,7 +467,7 @@ Style::LineWidthBox RenderThemeAdwaita::controlBorder(StyleAppearance appearance
     return RenderTheme::controlBorder(appearance, font, zoomedBox, zoomFactor, element);
 }
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 std::optional<Seconds> RenderThemeAdwaita::caretBlinkInterval() const
 {
     auto shouldBlink = SystemSettings::singleton().cursorBlink();
@@ -476,7 +476,7 @@ std::optional<Seconds> RenderThemeAdwaita::caretBlinkInterval() const
         return { 500_us * blinkTime.value_or(1200) };
     return { };
 }
-#endif // PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#endif // PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 
 void RenderThemeAdwaita::setAccentColor(const Color& color)
 {

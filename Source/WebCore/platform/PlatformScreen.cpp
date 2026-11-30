@@ -26,7 +26,7 @@
 #include "config.h"
 #include "PlatformScreen.h"
 
-#if PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || (PLATFORM(WPE) && ENABLE(WPE_PLATFORM))
+#if PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || (PLATFORM(WPE) && ENABLE(WPE_PLATFORM))
 
 #include "ScreenProperties.h"
 #include <wtf/Lock.h>
@@ -126,4 +126,4 @@ void PlatformScreen::updateSingletonContentsFormatsForTesting(OptionSet<Contents
 
 } // namespace WebCore
 
-#endif // PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || (PLATFORM(WPE) && ENABLE(WPE_PLATFORM))
+#endif // PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || (PLATFORM(WPE) && ENABLE(WPE_PLATFORM))

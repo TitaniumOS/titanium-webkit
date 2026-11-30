@@ -73,7 +73,7 @@ if (NOT HAS_RUN_WEBKIT_COMMON)
     # Determine which port will be built
     # -----------------------------------------------------------------------------
     set(ALL_PORTS
-        Cutefish
+        Titanium
         GTK
         IOS
         JSCOnly
@@ -98,9 +98,9 @@ if (NOT HAS_RUN_WEBKIT_COMMON)
     # -----------------------------------------------------------------------------
     # Check the CMake generator.
     # -----------------------------------------------------------------------------
-    # The Cutefish, GTK and WPE ports only support the Ninja generator.
+    # The Titanium, GTK and WPE ports only support the Ninja generator.
     # Ninja has its own dependency graph, used for dependencies between targets
-    if (PORT STREQUAL "Cutefish" OR PORT STREQUAL "GTK" OR PORT STREQUAL "WPE")
+    if (PORT STREQUAL "Titanium" OR PORT STREQUAL "GTK" OR PORT STREQUAL "WPE")
         if (NOT CMAKE_GENERATOR MATCHES "Ninja")
             message(FATAL_ERROR "The ${PORT} port requires the Ninja generator, but this build "
                 "directory was configured with the \"${CMAKE_GENERATOR}\" generator.\n"

@@ -63,7 +63,7 @@ WebWheelEvent::WebWheelEvent(WebEvent&& event, const IntPoint& position, const I
 {
     ASSERT(isWheelEventType(type()));
 }
-#elif PLATFORM(GTK) || PLATFORM(CUTEFISH) || USE(LIBWPE) || ENABLE(WPE_PLATFORM)
+#elif PLATFORM(GTK) || PLATFORM(TITANIUM) || USE(LIBWPE) || ENABLE(WPE_PLATFORM)
 WebWheelEvent::WebWheelEvent(WebEvent&& event, const IntPoint& position, const IntPoint& globalPosition, const FloatSize& delta, const FloatSize& wheelTicks, Granularity granularity, Phase phase, Phase momentumPhase, bool hasPreciseScrollingDeltas)
     : WebEvent(WTF::move(event))
     , m_position(position)
@@ -133,7 +133,7 @@ WTF::TextStream& operator<<(WTF::TextStream& ts, const WebWheelEvent& event)
     ts.dumpProperty("phase"_s, event.phase());
     ts.dumpProperty("momentumPhase"_s, event.momentumPhase());
     ts.dumpProperty("momentumEndType"_s, event.momentumEndType());
-#if PLATFORM(COCOA) || PLATFORM(GTK) || PLATFORM(CUTEFISH) || USE(LIBWPE) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(COCOA) || PLATFORM(GTK) || PLATFORM(TITANIUM) || USE(LIBWPE) || ENABLE(WPE_PLATFORM)
     ts.dumpProperty("hasPreciseScrollingDeltas"_s, event.hasPreciseScrollingDeltas());
 #endif
 #if PLATFORM(COCOA)

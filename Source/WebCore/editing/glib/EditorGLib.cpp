@@ -27,7 +27,7 @@
 #include "config.h"
 #include "Editor.h"
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(HAIKU)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(HAIKU)
 #include "CachedImage.h"
 #include "ContainerNodeInlines.h"
 #include "DocumentFragment.h"
@@ -134,4 +134,4 @@ RefPtr<DocumentFragment> Editor::webContentFromPasteboard(Pasteboard& pasteboard
 
 } // namespace WebCore
 
-#endif // PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(HAIKU)
+#endif // PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(HAIKU)

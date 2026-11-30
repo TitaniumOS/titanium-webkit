@@ -72,7 +72,7 @@ struct ScreenData {
     DynamicRangeMode preferredDynamicRangeMode { DynamicRangeMode::Standard };
     WEBCORE_EXPORT double NODELETE screenDPI() const;
 #endif
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || (PLATFORM(WPE) && ENABLE(WPE_PLATFORM))
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || (PLATFORM(WPE) && ENABLE(WPE_PLATFORM))
     IntSize screenSize; // In millimeters.
     double dpi; // Already corrected for device scaling.
 #endif

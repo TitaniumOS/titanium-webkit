@@ -76,7 +76,7 @@ OBJC_CLASS NSMutableDictionary;
 
 #endif
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 #include "AvailableInputDevices.h"
 #include "RendererBufferTransportMode.h"
 #endif
@@ -370,7 +370,7 @@ public:
     std::optional<audit_token_t> auditTokenForSelf();
 #endif
 
-#if PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(WPE) || PLATFORM(GTK)
+#if PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(WPE) || PLATFORM(GTK)
     void releaseSystemMallocMemory();
 #endif
 
@@ -516,14 +516,14 @@ public:
     void revokeLaunchServicesSandboxExtension();
 #endif
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     const OptionSet<RendererBufferTransportMode>& rendererBufferTransportMode() const LIFETIME_BOUND { return m_rendererBufferTransportMode; }
     void initializePlatformDisplayIfNeeded() const;
     const OptionSet<AvailableInputDevices>& availableInputDevices() const LIFETIME_BOUND { return m_availableInputDevices; }
     std::optional<AvailableInputDevices> primaryPointingDevice() const;
     void setAvailableInputDevices(OptionSet<AvailableInputDevices>);
     void initializeVulkanIfNeeded();
-#endif // PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#endif // PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 
     String mediaKeysStorageDirectory() const { return m_mediaKeysStorageDirectory; }
     FileSystem::Salt mediaKeysStorageSalt() const { return m_mediaKeysStorageSalt; }
@@ -676,7 +676,7 @@ private:
     bool shouldTerminate() override;
     void terminate() override;
 
-#if USE(APPKIT) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if USE(APPKIT) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     void stopRunLoop() override;
 #endif
 
@@ -726,7 +726,7 @@ private:
     void scrollerStylePreferenceChanged(bool useOverlayScrollbars);
 #endif
 
-#if PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     void setScreenProperties(WebCore::ScreenProperties&&);
 #endif
 
@@ -898,7 +898,7 @@ private:
 
     WeakHashMap<WebCore::UserGestureToken, WebCore::UserGestureTokenIdentifier> m_userGestureTokens;
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     OptionSet<RendererBufferTransportMode> m_rendererBufferTransportMode;
     OptionSet<AvailableInputDevices> m_availableInputDevices;
     bool m_isStoppingRunLoop { false };

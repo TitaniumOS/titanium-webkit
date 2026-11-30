@@ -55,7 +55,7 @@ bool NotificationResourcesLoader::resourceIsSupportedInPlatform(Resource resourc
 {
     switch (resource) {
     case Resource::Icon:
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
         return true;
 #else
         return false;

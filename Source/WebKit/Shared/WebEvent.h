@@ -52,7 +52,7 @@ class WebEvent : public CanMakeThreadSafeCheckedPtr<WebEvent, WTF::DefaultedOper
     WTF_MAKE_TZONE_ALLOCATED(WebEvent);
     WTF_OVERRIDE_DELETE_FOR_CHECKED_PTR(WebEvent);
 public:
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     WebEvent(WebEventType, OptionSet<WebEventModifier>, MonotonicTime timestamp, WTF::UUID authorizationToken, uintptr_t signpostIdentifier);
 #endif
     WebEvent(WebEventType, OptionSet<WebEventModifier>, MonotonicTime timestamp, WTF::UUID authorizationToken);
@@ -75,7 +75,7 @@ public:
     bool NODELETE isActivationTriggeringEvent() const;
     WTF::UUID authorizationToken() const { return m_authorizationToken; }
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     uintptr_t signpostIdentifier() const { return m_signpostIdentifier; }
 #endif
 
@@ -84,7 +84,7 @@ private:
     OptionSet<WebEventModifier> m_modifiers;
     MonotonicTime m_timestamp;
     WTF::UUID m_authorizationToken;
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     uintptr_t m_signpostIdentifier;
 #endif
 };

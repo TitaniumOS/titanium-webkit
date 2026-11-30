@@ -40,7 +40,7 @@
 #include <WebCore/CoreVideoExtras.h>
 #endif
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 #include "DisplayVBlankMonitor.h"
 #endif
 
@@ -83,7 +83,7 @@ public:
 
     void setObserverPreferredFramesPerSecond(Client&, DisplayLinkObserverID, WebCore::FramesPerSecond);
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     DisplayVBlankMonitor& vblankMonitor() const LIFETIME_BOUND { return *m_vblankMonitor; }
 #endif
 
@@ -115,7 +115,7 @@ private:
 #if PLATFORM(MAC)
     RefPtr<__CVDisplayLink> m_displayLink;
 #endif
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     std::unique_ptr<DisplayVBlankMonitor> m_vblankMonitor;
     unsigned m_fpsThrottleRatio { 1 };
     unsigned m_fpsThrottleCallCounter { 0 };

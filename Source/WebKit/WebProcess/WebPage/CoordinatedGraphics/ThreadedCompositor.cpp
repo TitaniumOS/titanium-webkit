@@ -530,7 +530,7 @@ void ThreadedCompositor::renderLayerTree()
 {
     ASSERT(m_sceneState);
     ASSERT(m_workQueue->runLoop().isCurrent());
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     TraceScope traceScope(RenderLayerTreeStart, RenderLayerTreeEnd);
 #endif
 

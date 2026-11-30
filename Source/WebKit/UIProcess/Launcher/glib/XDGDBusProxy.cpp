@@ -82,7 +82,7 @@ std::optional<CString> XDGDBusProxy::dbusSessionProxy(const char* baseDirectory,
     m_args.append(mprisSessionID.ascii().data());
 #endif
 
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     // The portal frontend acts on any file a caller can write (Trash) and keeps grants per app
     // (ScreenCast, Secret), so web content reaches only the read-only monitors and Realtime.
     if (allowPortals == AllowPortals::Yes) {

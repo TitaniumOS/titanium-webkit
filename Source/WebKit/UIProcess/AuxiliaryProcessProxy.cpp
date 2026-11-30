@@ -170,7 +170,7 @@ void AuxiliaryProcessProxy::getLaunchOptions(ProcessLauncher::LaunchOptions& lau
     if (m_alwaysRunsAtBackgroundPriority)
         launchOptions.extraInitializationData.add<HashTranslatorASCIILiteral>("always-runs-at-background-priority"_s, "true"_s);
 
-#if ENABLE(DEVELOPER_MODE) && (PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE))
+#if ENABLE(DEVELOPER_MODE) && (PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE))
     const char* varname;
     switch (launchOptions.processType) {
     case ProcessLauncher::ProcessType::Web:
@@ -198,7 +198,7 @@ void AuxiliaryProcessProxy::getLaunchOptions(ProcessLauncher::LaunchOptions& lau
     const char* processCmdPrefix = getenv(varname);
     if (processCmdPrefix && *processCmdPrefix)
         launchOptions.processCmdPrefix = String::fromUTF8(processCmdPrefix);
-#endif // ENABLE(DEVELOPER_MODE) && (PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE))
+#endif // ENABLE(DEVELOPER_MODE) && (PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE))
 
     populateOverrideLanguagesLaunchOptions(launchOptions);
 

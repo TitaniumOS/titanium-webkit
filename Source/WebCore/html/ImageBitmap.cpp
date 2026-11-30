@@ -107,7 +107,7 @@ static inline RenderingMode NODELETE bufferRenderingMode(ScriptExecutionContext&
     static RenderingMode defaultRenderingMode = RenderingMode::Unaccelerated;
 #endif
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
     if (!scriptExecutionContext.settingsValues().hardwareAccelerationEnabled)
         return RenderingMode::Unaccelerated;
 #else

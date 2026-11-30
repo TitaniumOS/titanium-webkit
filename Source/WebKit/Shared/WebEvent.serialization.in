@@ -34,7 +34,7 @@ class WebKit::WebEvent {
     OptionSet<WebKit::WebEventModifier> modifiers();
     MonotonicTime timestamp();
     WTF::UUID authorizationToken();
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     uintptr_t signpostIdentifier();
 #endif
 };
@@ -66,7 +66,7 @@ enum class WebKit::WebEventType : uint32_t {
 
 class WebKit::WebKeyboardEvent : WebKit::WebEvent {
     String text();
-#if !PLATFORM(GTK) && !PLATFORM(CUTEFISH) && !USE(LIBWPE) && !ENABLE(WPE_PLATFORM)
+#if !PLATFORM(GTK) && !PLATFORM(TITANIUM) && !USE(LIBWPE) && !ENABLE(WPE_PLATFORM)
     String unmodifiedText();
 #endif
     String key();
@@ -74,13 +74,13 @@ class WebKit::WebKeyboardEvent : WebKit::WebEvent {
     String keyIdentifier();
     int32_t windowsVirtualKeyCode();
     int32_t nativeVirtualKeyCode();
-#if !PLATFORM(GTK) && !PLATFORM(CUTEFISH) && !USE(LIBWPE) && !ENABLE(WPE_PLATFORM)
+#if !PLATFORM(GTK) && !PLATFORM(TITANIUM) && !USE(LIBWPE) && !ENABLE(WPE_PLATFORM)
     int32_t macCharCode();
 #endif
-#if USE(APPKIT) || PLATFORM(IOS_FAMILY) || PLATFORM(GTK) || PLATFORM(CUTEFISH) || USE(LIBWPE) || ENABLE(WPE_PLATFORM)
+#if USE(APPKIT) || PLATFORM(IOS_FAMILY) || PLATFORM(GTK) || PLATFORM(TITANIUM) || USE(LIBWPE) || ENABLE(WPE_PLATFORM)
     bool handledByInputMethod();
 #endif
-#if PLATFORM(GTK) || PLATFORM(CUTEFISH) || USE(LIBWPE) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(GTK) || PLATFORM(TITANIUM) || USE(LIBWPE) || ENABLE(WPE_PLATFORM)
     std::optional<Vector<WebCore::CompositionUnderline>> preeditUnderlines();
     std::optional<WebKit::EditingRange> preeditSelectionRange();
 #endif
@@ -92,7 +92,7 @@ class WebKit::WebKeyboardEvent : WebKit::WebEvent {
 #endif
     bool isAutoRepeat();
     bool isKeypad();
-#if !PLATFORM(GTK) && !PLATFORM(CUTEFISH) && !USE(LIBWPE) && !ENABLE(WPE_PLATFORM)
+#if !PLATFORM(GTK) && !PLATFORM(TITANIUM) && !USE(LIBWPE) && !ENABLE(WPE_PLATFORM)
     bool isSystemKey();
 #endif
 };
@@ -251,7 +251,7 @@ class WebKit::WebWheelEvent : WebKit::WebEvent {
 #if PLATFORM(COCOA)
     bool directionInvertedFromDevice();
 #endif
-#if PLATFORM(COCOA) || PLATFORM(GTK) || PLATFORM(CUTEFISH) || USE(LIBWPE) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(COCOA) || PLATFORM(GTK) || PLATFORM(TITANIUM) || USE(LIBWPE) || ENABLE(WPE_PLATFORM)
     WebKit::WebWheelEvent::Phase phase();
     WebKit::WebWheelEvent::Phase momentumPhase();
     bool hasPreciseScrollingDeltas();

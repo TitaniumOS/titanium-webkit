@@ -75,7 +75,7 @@ Ref<ProcessPoolConfiguration> ProcessPoolConfiguration::copy()
     copy->m_networkProcessPath = this->m_networkProcessPath;
     copy->m_userId = this->m_userId;
 #endif
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     copy->m_memoryPressureHandlerConfiguration = this->m_memoryPressureHandlerConfiguration;
     copy->m_disableFontHintingForTesting = this->m_disableFontHintingForTesting;
 #endif

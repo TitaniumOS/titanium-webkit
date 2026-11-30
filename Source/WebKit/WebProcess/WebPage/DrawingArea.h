@@ -183,7 +183,7 @@ public:
     virtual void preferredBufferFormatsDidChange() { }
 #endif
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     virtual void dispatchPendingCallbacksAfterEnsuringDrawing() = 0;
 #endif
 
@@ -243,7 +243,7 @@ private:
     virtual void setColorSpace(std::optional<WebCore::DestinationColorSpace>) { }
 #endif
 
-#if PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     virtual void dispatchAfterEnsuringDrawing(IPC::AsyncReplyID) = 0;
 #endif
 

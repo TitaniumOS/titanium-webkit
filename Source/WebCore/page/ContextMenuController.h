@@ -85,7 +85,7 @@ private:
     void appendItem(ContextMenuItem&, ContextMenu* parentMenu);
 
     void createAndAppendFontSubMenu(ContextMenuItem&);
-#if !PLATFORM(CUTEFISH) && !PLATFORM(GTK) && !PLATFORM(WPE)
+#if !PLATFORM(TITANIUM) && !PLATFORM(GTK) && !PLATFORM(WPE)
     void createAndAppendSpellingAndGrammarSubMenu(ContextMenuItem&);
     void createAndAppendWritingDirectionSubMenu(ContextMenuItem&);
     void createAndAppendTextDirectionSubMenu(ContextMenuItem&);

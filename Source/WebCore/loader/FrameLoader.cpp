@@ -3142,7 +3142,7 @@ void FrameLoader::checkLoadCompleteForThisFrame(LoadWillContinueInAnotherProcess
                 });
             }
 #endif
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
             // The document queues its title for the loader; the embedder
             // reads the title when it hears that the load finished.
             if (RefPtr document = m_frame->document())

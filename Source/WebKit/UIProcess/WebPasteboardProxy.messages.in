@@ -71,7 +71,7 @@ messages -> WebPasteboardProxy {
 
 #endif
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     GetTypes(String pasteboardName) -> (Vector<String> types) Synchronous
     ReadText(String pasteboardName, String pasteboardType) -> (String text) Synchronous
     ReadFilePaths(String pasteboardName) -> (Vector<String> types) Synchronous

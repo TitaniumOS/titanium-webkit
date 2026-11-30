@@ -85,7 +85,7 @@ public:
 #if ENABLE(WPE_PLATFORM)
     explicit NativeWebMouseEvent(WPEEvent*);
 #endif
-#elif PLATFORM(CUTEFISH)
+#elif PLATFORM(TITANIUM)
     explicit NativeWebMouseEvent(WebMouseEvent&&);
 #elif PLATFORM(PLAYSTATION)
     NativeWebMouseEvent(struct wpe_input_pointer_event*, float deviceScaleFactor, WebMouseEventSyntheticClickType = WebMouseEventSyntheticClickType::NoTap);

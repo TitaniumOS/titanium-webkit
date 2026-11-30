@@ -51,7 +51,7 @@ WebsiteDataStoreConfiguration::WebsiteDataStoreConfiguration(IsPersistent isPers
     , m_standardVolumeCapacity(WebsiteDataStore::defaultStandardVolumeCapacity())
 {
     if (isPersistent == IsPersistent::Yes && shouldInitializePaths == ShouldInitializePaths::Yes) {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
         // Storing data outside the permitted base cache and data directories is a serious error.
         // Use WebsiteDataStore::createWithBaseDirectories instead.
         RELEASE_ASSERT_NOT_REACHED();

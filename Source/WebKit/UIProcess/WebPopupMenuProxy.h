@@ -57,7 +57,7 @@ public:
 #if !PLATFORM(COCOA)
     virtual void setTextFromItemForPopupMenu(WebPopupMenuProxy*, int32_t index) = 0;
 #endif
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     virtual void failedToShowPopupMenu() = 0;
 #endif
 };

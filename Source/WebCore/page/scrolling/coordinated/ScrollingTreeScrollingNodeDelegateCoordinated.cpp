@@ -66,7 +66,7 @@ bool ScrollingTreeScrollingNodeDelegateCoordinated::handleWheelEvent(const Platf
 
     updateUserScrollInProgressForEvent(wheelEvent);
 
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     if (handleOverscroll(wheelEvent))
         return true;
 #endif
@@ -74,7 +74,7 @@ bool ScrollingTreeScrollingNodeDelegateCoordinated::handleWheelEvent(const Platf
     return m_scrollController.handleWheelEvent(wheelEvent);
 }
 
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
 // A scroller inside the page stretches past its end under a touchpad's
 // scroll, less the further it is out, and springs back when the fingers
 // lift and the momentum is spent; the page around it stays put.

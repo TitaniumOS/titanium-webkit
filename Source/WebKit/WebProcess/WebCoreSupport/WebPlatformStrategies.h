@@ -87,7 +87,7 @@ private:
     bool containsURLStringSuitableForLoading(const String& pasteboardName, const WebCore::PasteboardContext*) override;
     String urlStringSuitableForLoading(const String& pasteboardName, String& title, const WebCore::PasteboardContext*) override;
 #endif
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     Vector<String> types(const String& pasteboardName) override;
     String readTextFromClipboard(const String& pasteboardName, const String& pasteboardType) override;
     Vector<String> readFilePathsFromClipboard(const String& pasteboardName) override;

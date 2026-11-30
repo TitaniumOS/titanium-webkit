@@ -299,14 +299,14 @@ using namespace WebCore;
 
 WTF_MAKE_TZONE_ALLOCATED_IMPL(WebProcess);
 
-#if !PLATFORM(CUTEFISH) && !PLATFORM(GTK) && !PLATFORM(WPE)
+#if !PLATFORM(TITANIUM) && !PLATFORM(GTK) && !PLATFORM(WPE)
 [[noreturn]] static void callExit(IPC::Connection*)
 {
     terminateProcess(EXIT_SUCCESS);
 }
 #endif
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 static void crashAfter10Seconds(IPC::Connection*)
 {
     // If the connection has been closed and we haven't responded in the main thread for 10 seconds the process will exit forcibly.
@@ -445,7 +445,7 @@ void WebProcess::initializeConnection(IPC::Connection* connection)
 // Do not call exit in background queue for GTK and WPE because we need to ensure
 // resources like EGL displays are released in the main thread before exiting.
 // Unless the main thread doesn't exit after 10 senconds to avoid leaking the process.
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     IPC::Connection::DidCloseOnConnectionWorkQueueCallback callExitCallback = crashAfter10Seconds;
 #else
     // We call _exit() directly from the background queue in case the main thread is unresponsive
@@ -454,7 +454,7 @@ void WebProcess::initializeConnection(IPC::Connection* connection)
 #endif
     connection->setDidCloseOnConnectionWorkQueueCallback(callExitCallback);
 
-#if !PLATFORM(CUTEFISH) && !PLATFORM(GTK) && !PLATFORM(WPE) && !ENABLE(IPC_TESTING_API)
+#if !PLATFORM(TITANIUM) && !PLATFORM(GTK) && !PLATFORM(WPE) && !ENABLE(IPC_TESTING_API)
     connection->setShouldExitOnSyncMessageSendFailure(true);
 #endif
 
@@ -1352,7 +1352,7 @@ void WebProcess::setInjectedBundleParameters(std::span<const uint8_t> value)
 
 [[noreturn]] inline void failedToGetNetworkProcessConnection()
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     // GTK and WPE ports don't exit on send sync message failure.
     // In this particular case, the network process can be terminated by the UI process while the
     // Web process is still initializing, so we always want to exit instead of crashing. This can
@@ -1972,7 +1972,7 @@ void WebProcess::nonVisibleProcessEarlyMemoryCleanupTimerFired()
 
     destroyDecodedDataForAllImages();
 
-#if PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(WPE) || PLATFORM(GTK)
+#if PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(WPE) || PLATFORM(GTK)
 #if PLATFORM(COCOA)
     destroyRenderingResources();
 #endif

@@ -30,7 +30,7 @@
 #include "APIUserScript.h"
 #include "WKAPICast.h"
 
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
 #include "WKContentWorld.h"
 #include "WKContentWorldNames.h"
 #endif
@@ -47,7 +47,7 @@ WKUserScriptRef WKUserScriptCreateWithSource(WKStringRef sourceRef, _WKUserScrip
     return toAPILeakingRef(API::UserScript::create(WebCore::UserScript { toWTFString(sourceRef), { }, { }, { }, toUserScriptInjectionTime(injectionTime), forMainFrameOnly ? WebCore::UserContentInjectedFrames::InjectInTopFrameOnly : WebCore::UserContentInjectedFrames::InjectInAllFrames }, API::ContentWorld::pageContentWorldSingleton()));
 }
 
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
 WKUserScriptRef WKUserScriptCreateWithSourceInWorld(WKStringRef sourceRef, _WKUserScriptInjectionTime injectionTime, bool forMainFrameOnly, WKStringRef world)
 {
     return toAPILeakingRef(API::UserScript::create(WebCore::UserScript { toWTFString(sourceRef), { }, { }, { }, toUserScriptInjectionTime(injectionTime), forMainFrameOnly ? WebCore::UserContentInjectedFrames::InjectInTopFrameOnly : WebCore::UserContentInjectedFrames::InjectInAllFrames }, contentWorldNamed(world)));

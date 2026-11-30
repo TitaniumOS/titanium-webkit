@@ -386,7 +386,7 @@ void WebPlatformStrategies::updateSupportedTypeIdentifiers(const Vector<String>&
 
 #endif // PLATFORM(COCOA)
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 // PasteboardStrategy
 
 Vector<String> WebPlatformStrategies::types(const String& pasteboardName)

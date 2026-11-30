@@ -120,7 +120,7 @@ void CurlRequest::resume()
         startWithJobManager();
 }
 
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
 // The bytes of a local file a byte range request asks for, first and last.
 static std::optional<std::pair<uint64_t, uint64_t>> fileByteRange(const ResourceRequest& request, uint64_t size)
 {
@@ -213,7 +213,7 @@ CURL* CurlRequest::setupTransfer()
 
     m_curlHandle->appendRequestHeaders(httpHeaderFields);
 
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     if (m_request.url().protocolIsFile()) {
         if (auto size = FileSystem::fileSize(m_request.url().fileSystemPath())) {
             if (auto range = fileByteRange(m_request, *size))
@@ -614,7 +614,7 @@ void CurlRequest::invokeDidReceiveResponseForFile(const URL& url)
     // Determine the MIME type based on the path.
     auto mimeType = MIMETypeRegistry::mimeTypeForPath(url.path().toString());
 
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     // Media sources read local files in byte ranges and need their length.
     int statusCode = 200;
     long long expectedLength = 0;
@@ -632,7 +632,7 @@ void CurlRequest::invokeDidReceiveResponseForFile(const URL& url)
 #endif
 
     // DidReceiveResponse must not be called immediately
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     runOnWorkerThreadIfRequired([this, protectedThis = Ref { *this }, url = crossThreadCopy(url), mimeType = crossThreadCopy(WTF::move(mimeType)), statusCode, expectedLength, lengthHeaders = crossThreadCopy(WTF::move(lengthHeaders))]() mutable {
         CurlResponse response;
         response.url = WTF::move(url);

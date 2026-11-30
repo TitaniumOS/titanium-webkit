@@ -187,7 +187,7 @@ enum TracePointCode {
     WakeUpAndApplyDisplayListStart,
     WakeUpAndApplyDisplayListEnd,
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     GTKWPEPortRange = 20000,
 
     LayerTreeHostRenderingUpdateStart,

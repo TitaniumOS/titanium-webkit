@@ -83,8 +83,8 @@ public:
     static ASCIILiteral gtkType() { return "org.webkitgtk.WebKit.custom-pasteboard-data"_s; }
 #elif PLATFORM(WPE)
     static ASCIILiteral wpeType() { return "org.wpewebkit.WebKit.custom-pasteboard-data"_s; }
-#elif PLATFORM(CUTEFISH)
-    static ASCIILiteral cutefishType() { return "org.cutefish.WebKit.custom-pasteboard-data"_s; }
+#elif PLATFORM(TITANIUM)
+    static ASCIILiteral titaniumType() { return "org.titanium.WebKit.custom-pasteboard-data"_s; }
 #endif
 
     void forEachType(NOESCAPE const Function<void(const String&)>&) const;

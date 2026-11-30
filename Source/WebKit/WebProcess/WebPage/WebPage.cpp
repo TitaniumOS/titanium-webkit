@@ -521,7 +521,7 @@
 #include <WebKitAdditions/WebPreferencesDefaultValuesAdditions.h>
 #endif
 
-#if !PLATFORM(CUTEFISH)
+#if !PLATFORM(TITANIUM)
 #include "WebEventFactory.h"
 #endif
 
@@ -734,7 +734,7 @@ WebPage::WebPage(PageIdentifier pageID, WebPageCreationParameters&& parameters)
 #endif
     , m_overriddenMediaType { WTF::move(parameters.overriddenMediaType) }
     , m_processDisplayName { WTF::move(parameters.processDisplayName) }
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 #if USE(GBM) || OS(ANDROID)
     , m_preferredBufferFormats(WTF::move(parameters.preferredBufferFormats))
 #endif
@@ -3240,7 +3240,7 @@ void WebPage::viewportPropertiesDidChange(const ViewportArguments& viewportArgum
 #if PLATFORM(IOS_FAMILY)
     if (m_viewportConfiguration.setViewportArguments(viewportArguments))
         viewportConfigurationChanged();
-#elif PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#elif PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     // Adjust view dimensions when using fixed layout.
     RefPtr localMainFrame = this->localMainFrame();
     RefPtr view = localMainFrame ? localMainFrame->view() : nullptr;
@@ -3336,7 +3336,7 @@ void WebPage::postInjectedBundleMessage(const String& messageName, const UserDat
     injectedBundle->didReceiveMessageToPage(Ref { *this }, messageName, webProcess.transformHandlesToObjects(protect(userData.object()).get()));
 }
 
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
 // The surface clears what lies outside the document to the under-page colour,
 // which follows the page's background.
 static void underPageBackgroundColorDidChange(WebPage& page)
@@ -3349,7 +3349,7 @@ static void underPageBackgroundColorDidChange(WebPage& page)
 void WebPage::setUnderPageBackgroundColorOverride(WebCore::Color&& underPageBackgroundColorOverride)
 {
     protect(corePage())->setUnderPageBackgroundColorOverride(WTF::move(underPageBackgroundColorOverride));
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     underPageBackgroundColorDidChange(*this);
     if (RefPtr drawingArea = m_drawingArea)
         drawingArea->setNeedsDisplay();
@@ -5893,7 +5893,7 @@ NotificationPermissionRequestManager* WebPage::notificationPermissionRequestMana
 
 #if ENABLE(DRAG_SUPPORT)
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 void WebPage::performDragControllerAction(DragControllerAction action, const IntPoint& clientPosition, const IntPoint& globalPosition, OptionSet<DragOperation> draggingSourceOperationMask, SelectionData&& selectionData, OptionSet<DragApplicationFlags> flags, CompletionHandler<void(std::optional<DragOperation>, DragHandlingMethod, bool, unsigned, IntRect, IntRect, std::optional<RemoteUserInputEventData>)>&& completionHandler)
 {
     if (!m_page)
@@ -6594,7 +6594,7 @@ void WebPage::setTextForActivePopupMenu(int32_t index)
 }
 #endif
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 void WebPage::failedToShowPopupMenu()
 {
     if (!m_activePopupMenu)
@@ -7537,7 +7537,7 @@ bool WebPage::shouldUseCustomContentProviderForResponse(const ResourceResponse& 
     return m_mimeTypesWithCustomContentProviders.contains(mimeType);
 }
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 
 static RefPtr<LocalFrame> targetFrameForEditing(WebPage& page)
 {
@@ -7697,7 +7697,7 @@ void WebPage::didChangeSelectionOrOverflowScrollPosition()
 
 void WebPage::resetFocusedElementForFrame(WebFrame* frame)
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     if (frame->isMainFrame() || corePage()->focusController().focusedOrMainFrame() == frame->coreLocalFrame())
         m_page->editorClient().setInputMethodState(nullptr);
 #endif
@@ -7926,7 +7926,7 @@ void WebPage::focusedElementDidChangeInputMode(WebCore::Element& element, WebCor
         return;
 
     send(Messages::WebPageProxy::FocusedElementDidChangeInputMode(mode));
-#elif PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#elif PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     UNUSED_PARAM(mode);
     setInputMethodState(&element);
 #else
@@ -8529,7 +8529,7 @@ void WebPage::loadAndDecodeImage(WebCore::ResourceRequest&& request, std::option
     });
 }
 
-#if PLATFORM(CUTEFISH) || PLATFORM(MAC) || PLATFORM(WPE) || PLATFORM(GTK)
+#if PLATFORM(TITANIUM) || PLATFORM(MAC) || PLATFORM(WPE) || PLATFORM(GTK)
 void WebPage::flushPendingThemeColorChange()
 {
     if (!m_pendingThemeColorChange)
@@ -8543,7 +8543,7 @@ void WebPage::flushPendingThemeColorChange()
 
 void WebPage::flushPendingPageExtendedBackgroundColorChange()
 {
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     underPageBackgroundColorDidChange(*this);
 #endif
     if (!m_pendingPageExtendedBackgroundColorChange)

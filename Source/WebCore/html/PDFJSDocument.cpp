@@ -248,7 +248,7 @@ void PDFJSDocument::injectStyleAndContentScript()
     link->setAttribute(relAttr, "stylesheet"_s);
 #if PLATFORM(COCOA)
     link->setAttribute(hrefAttr, "webkit-pdfjs-viewer://pdfjs/extras/cocoa/style.css"_s);
-#elif PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#elif PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     link->setAttribute(hrefAttr, "webkit-pdfjs-viewer://pdfjs/extras/adwaita/style.css"_s);
 #endif
     contentDocument->head()->appendChild(link);

@@ -144,7 +144,7 @@ static std::span<const ASCIILiteral> builtinSecureSchemes()
 #if ENABLE(SWIFT_DEMO_URI_SCHEME)
         "x-swift-demo"_s,
 #endif
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
         "resource"_s,
 #endif
 #if ENABLE(PDFJS)

@@ -36,7 +36,7 @@
 
 namespace WebCore {
 
-#if PLATFORM(CUTEFISH) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || ENABLE(WPE_PLATFORM)
 static PlatformDisplayID widgetDisplayID(Widget* widget)
 {
     if (!widget)
@@ -56,7 +56,7 @@ static PlatformDisplayID widgetDisplayID(Widget* widget)
 
 int screenDepth(Widget* widget)
 {
-#if PLATFORM(CUTEFISH) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || ENABLE(WPE_PLATFORM)
     Ref platformScreen = PlatformScreen::singleton();
     auto* data = platformScreen->screenData(widgetDisplayID(widget));
     return data ? data->screenDepth : 24;
@@ -69,7 +69,7 @@ int screenDepth(Widget* widget)
 
 int screenDepthPerComponent(Widget* widget)
 {
-#if PLATFORM(CUTEFISH) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || ENABLE(WPE_PLATFORM)
     Ref platformScreen = PlatformScreen::singleton();
     auto* data = platformScreen->screenData(widgetDisplayID(widget));
     return data ? data->screenDepthPerComponent : 8;
@@ -82,7 +82,7 @@ int screenDepthPerComponent(Widget* widget)
 
 bool screenIsMonochrome(Widget* widget)
 {
-#if PLATFORM(CUTEFISH) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || ENABLE(WPE_PLATFORM)
     return screenDepth(widget) < 2;
 #else
     UNUSED_PARAM(widget);
@@ -98,7 +98,7 @@ bool screenHasInvertedColors()
 
 double screenDPI(PlatformDisplayID screendisplayID)
 {
-#if PLATFORM(CUTEFISH) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || ENABLE(WPE_PLATFORM)
     Ref platformScreen = PlatformScreen::singleton();
     auto* data = platformScreen->screenData(screendisplayID);
     return data ? data->dpi : 96.;
@@ -111,7 +111,7 @@ double screenDPI(PlatformDisplayID screendisplayID)
 
 double fontDPI()
 {
-#if PLATFORM(CUTEFISH) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || ENABLE(WPE_PLATFORM)
     // In WPE, there is no notion of font scaling separate from device DPI.
     return screenDPI(PlatformScreen::singleton()->primaryScreenDisplayID());
 #else
@@ -122,7 +122,7 @@ double fontDPI()
 
 FloatRect screenRect(Widget* widget)
 {
-#if PLATFORM(CUTEFISH) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || ENABLE(WPE_PLATFORM)
     Ref platformScreen = PlatformScreen::singleton();
     if (auto* data = platformScreen->screenData(widgetDisplayID(widget)))
         return data->screenRect;
@@ -137,7 +137,7 @@ FloatRect screenRect(Widget* widget)
 
 FloatRect screenAvailableRect(Widget* widget)
 {
-#if PLATFORM(CUTEFISH) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || ENABLE(WPE_PLATFORM)
     Ref platformScreen = PlatformScreen::singleton();
     if (auto* data = platformScreen->screenData(widgetDisplayID(widget)))
         return data->screenAvailableRect;

@@ -101,7 +101,7 @@ using WebCore::GraphicsContextGL::ExternalSyncSource = std::tuple<MachSendRight,
 #endif
 
 #if !PLATFORM(COCOA)
-#if (PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE))
+#if (PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE))
 [CustomHeader] struct WebCore::GraphicsContextGLExternalImageSource {
 #if OS(ANDROID)
     RefPtr<AHardwareBuffer> hardwareBuffer;

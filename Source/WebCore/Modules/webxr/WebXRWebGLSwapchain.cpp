@@ -134,7 +134,7 @@ void WebXRWebGLSwapchain::clearTextureIfNeeded(const IntRect& viewport, std::opt
 
 void WebXRWebGLSwapchain::signalEndFrame(GraphicsContextGL& gl, PlatformXR::DeviceLayer& layerData)
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     if (auto sync = gl.createExternalSync({ })) {
         layerData.fenceFD = gl.exportExternalSync(sync);
         gl.deleteExternalSync(sync);
@@ -221,7 +221,7 @@ static void createAndBindCompositorTexture(GL& gl, WebXRExternalImage& externalI
 
 static GL::ExternalImageSource makeExternalImageSource(PlatformXR::FrameData::ExternalTexture& imageSource, const IntSize& size)
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 #if OS(ANDROID)
     return GraphicsContextGLExternalImageSource {
         .hardwareBuffer = imageSource,
@@ -285,7 +285,7 @@ void WebXRWebGLSharedImageSwapchain::bindCompositorTexturesForDisplay(GraphicsCo
 
 void WebXRWebGLSharedImageSwapchain::startFrame(PlatformXR::FrameData::LayerData& data)
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     ASSERT(!m_fenceFD);
 #endif
 

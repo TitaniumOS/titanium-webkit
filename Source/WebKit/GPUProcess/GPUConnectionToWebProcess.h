@@ -169,7 +169,7 @@ public:
 #endif
 
     USING_CAN_MAKE_WEAKPTR(WebCore::NowPlayingManagerClient);
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     void close() { didClose(connection()); }
 #endif
     WebCore::ProcessIdentifier webProcessIdentifier() const { return m_webProcessIdentifier; }

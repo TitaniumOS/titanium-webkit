@@ -25,7 +25,7 @@
 
 #pragma once
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 
 namespace WebKit {
 
@@ -37,4 +37,4 @@ enum class AvailableInputDevices : uint8_t {
 
 } // namespace WebKit
 
-#endif // PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#endif // PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)

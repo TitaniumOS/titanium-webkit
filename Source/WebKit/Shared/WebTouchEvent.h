@@ -242,7 +242,7 @@ public:
     void mergeMovedTouchPointsFrom(const WebTouchEvent&);
 #endif
 
-#if PLATFORM(CUTEFISH) || USE(LIBWPE) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || USE(LIBWPE) || ENABLE(WPE_PLATFORM)
     virtual bool isNativeWebTouchEvent() const { return false; }
 #endif
 

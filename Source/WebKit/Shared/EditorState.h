@@ -131,7 +131,7 @@ struct EditorState {
         String paragraphContextForCandidateRequest;
         String stringForCandidateRequest;
 #endif
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
         String surroundingContext;
         uint64_t surroundingContextCursorPosition { 0 };
         uint64_t surroundingContextSelectionPosition { 0 };
@@ -150,7 +150,7 @@ struct EditorState {
         // Local root frame the rects below are relative to, so the UIProcess can map them to
         // main-frame coordinates when the selection is in a cross-origin subframe.
         Markable<WebCore::FrameIdentifier> rootFrameID;
-#if PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
         WebCore::IntRect caretRectAtStart;
 #endif
 #if PLATFORM(COCOA)

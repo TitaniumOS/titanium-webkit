@@ -130,9 +130,9 @@ static std::optional<size_t> NODELETE stackSize(ThreadType threadType)
 #endif
 }
 
-#if PLATFORM(COCOA) || PLATFORM(CUTEFISH)
+#if PLATFORM(COCOA) || PLATFORM(TITANIUM)
 // uid 1 is reserved for the main thread, assigned in Thread::initializeCurrentTLS
-// when pthread_main_np() returns true, or on Cutefish when the thread is the
+// when pthread_main_np() returns true, or on Titanium when the thread is the
 // process's initial thread. ++s_uid yields >= 2 for every non-main thread.
 std::atomic<uint32_t> ThreadLike::s_uid { 1 };
 #else

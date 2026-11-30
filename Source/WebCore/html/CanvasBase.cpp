@@ -241,7 +241,7 @@ bool CanvasBase::shouldAccelerate() const
         return false;
     if (area < scriptExecutionContext->settingsValues().minimumAccelerated2DContextArea)
         return false;
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
     if (!scriptExecutionContext->settingsValues().hardwareAccelerationEnabled)
         return false;
 #endif

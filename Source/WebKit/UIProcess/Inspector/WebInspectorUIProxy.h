@@ -315,7 +315,7 @@ private:
     void applyForcedAppearance();
 #endif
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     void updateInspectorWindowTitle() const;
 #endif
 

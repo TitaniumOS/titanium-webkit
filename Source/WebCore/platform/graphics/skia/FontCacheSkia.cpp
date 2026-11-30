@@ -35,7 +35,7 @@
 #include <wtf/text/CharacterProperties.h>
 #include <wtf/unicode/CharacterNames.h>
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || (PLATFORM(WPE) && ENABLE(WPE_PLATFORM))
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || (PLATFORM(WPE) && ENABLE(WPE_PLATFORM))
 #include "SystemSettings.h"
 #endif
 
@@ -205,10 +205,10 @@ Vector<FontSelectionCapabilities> FontCache::getFontSelectionCapabilitiesInFamil
     return { };
 }
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || (PLATFORM(WPE) && ENABLE(WPE_PLATFORM))
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || (PLATFORM(WPE) && ENABLE(WPE_PLATFORM))
 static bool isSystemUIFamilyFont(const String& family)
 {
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     // Many pages name the system font this way.
     if (family == "-apple-system"_s
         || family == "-apple-system-font"_s
@@ -225,7 +225,7 @@ static bool isSystemUIFamilyFont(const String& family)
 
 static String getFamilyNameStringFromFamily(const String& family)
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || (PLATFORM(WPE) && ENABLE(WPE_PLATFORM))
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || (PLATFORM(WPE) && ENABLE(WPE_PLATFORM))
     if (isSystemUIFamilyFont(family))
         return SystemSettings::singleton().defaultSystemFont();
 #endif
@@ -411,7 +411,7 @@ Vector<hb_feature_t> FontCache::computeFeatures(const FontDescription& fontDescr
 
 static bool isUnsupportedFamilyFont(const AtomString& family)
 {
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     UNUSED_PARAM(family);
     return false;
 #else

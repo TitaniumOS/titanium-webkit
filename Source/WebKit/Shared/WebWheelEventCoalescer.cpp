@@ -63,7 +63,7 @@ bool WebWheelEventCoalescer::canCoalesce(const WebWheelEvent& a, const WebWheelE
     if (a.momentumPhase() != b.momentumPhase())
         return false;
 #endif
-#if PLATFORM(COCOA) || PLATFORM(GTK) || PLATFORM(CUTEFISH) || USE(LIBWPE) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(COCOA) || PLATFORM(GTK) || PLATFORM(TITANIUM) || USE(LIBWPE) || ENABLE(WPE_PLATFORM)
     if (a.hasPreciseScrollingDeltas() != b.hasPreciseScrollingDeltas())
         return false;
 #endif
@@ -85,7 +85,7 @@ WebWheelEvent WebWheelEventCoalescer::coalesce(const WebWheelEvent& a, const Web
         mergedRawPlatformScrollingDelta = a.rawPlatformDelta().value() + b.rawPlatformDelta().value();
 
     auto event = WebWheelEvent({ WebEventType::Wheel, b.modifiers(), b.timestamp() }, b.position(), b.globalPosition(), mergedDelta, mergedWheelTicks, b.granularity(), b.directionInvertedFromDevice(), b.phase(), b.momentumPhase(), b.hasPreciseScrollingDeltas(), b.scrollCount(), mergedUnacceleratedScrollingDelta, b.ioHIDEventTimestamp(), mergedRawPlatformScrollingDelta, b.momentumEndType(), b.inputSource());
-#elif PLATFORM(GTK) || PLATFORM(CUTEFISH) || USE(LIBWPE) || ENABLE(WPE_PLATFORM)
+#elif PLATFORM(GTK) || PLATFORM(TITANIUM) || USE(LIBWPE) || ENABLE(WPE_PLATFORM)
     auto event = WebWheelEvent({ WebEventType::Wheel, b.modifiers(), b.timestamp() }, b.position(), b.globalPosition(), mergedDelta, mergedWheelTicks, b.granularity(), b.phase(), b.momentumPhase(), b.hasPreciseScrollingDeltas());
 #else
     auto event = WebWheelEvent({ WebEventType::Wheel, b.modifiers(), b.timestamp() }, b.position(), b.globalPosition(), mergedDelta, mergedWheelTicks, b.granularity());

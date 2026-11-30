@@ -32,7 +32,7 @@ header: <WebCore/Pasteboard.h>
 #if !PLATFORM(WIN)
     WebCore::PasteboardURL url;
 #endif
-#if !(PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(WIN))
+#if !(PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(WIN))
     RefPtr<WebCore::SharedBuffer> resourceData;
     String resourceMIMEType;
     Vector<std::pair<String, RefPtr<WebCore::SharedBuffer>>> clientTypesAndData;
@@ -59,7 +59,7 @@ header: <WebCore/Pasteboard.h>
     HashMap<WebCore::FrameIdentifier, Ref<WebCore::LegacyWebArchive>> localFrameArchives;
     Vector<WebCore::FrameIdentifier> remoteFrameIdentifiers;
 #endif
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(HAIKU)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(HAIKU)
     String contentOrigin;
     bool canSmartCopyOrDelete;
     String text;
@@ -78,7 +78,7 @@ header: <WebCore/Pasteboard.h>
 #if PLATFORM(MAC)
     String userVisibleForm
 #endif
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(HAIKU)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE) || PLATFORM(HAIKU)
     String markup
 #endif
 };

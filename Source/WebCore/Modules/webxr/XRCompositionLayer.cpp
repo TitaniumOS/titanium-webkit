@@ -125,7 +125,7 @@ void XRCompositionLayer::setTransform(WebXRRigidTransform& transform)
 
 void XRCompositionLayer::startFrame(PlatformXR::FrameData& frameData)
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     auto it = frameData.layers.find(m_backing->handle());
     if (it == frameData.layers.end())
         return;
@@ -169,7 +169,7 @@ void XRCompositionLayer::recomputePose()
 
 PlatformXR::DeviceLayer XRCompositionLayer::endFrame()
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     PlatformXR::DeviceLayer layerData;
     m_backing->endFrame(layerData);
 

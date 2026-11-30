@@ -45,7 +45,7 @@ public:
     void setAccentColor(const Color&);
     Color accentColor();
 private:
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     void refreshSettings();
 #endif
 

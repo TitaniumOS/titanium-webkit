@@ -228,7 +228,7 @@ bool HTMLFormControlElement::isKeyboardFocusable(const FocusEventData& focusEven
 
 bool HTMLFormControlElement::isMouseFocusable() const
 {
-#if (PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE))
+#if (PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE))
     return HTMLElement::isMouseFocusable();
 #else
     // FIXME: We can remove needsFormControlToBeMouseFocusable if there are no more quirks

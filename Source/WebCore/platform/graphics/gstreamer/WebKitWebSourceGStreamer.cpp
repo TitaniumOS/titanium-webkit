@@ -636,7 +636,7 @@ static void webKitWebSrcMakeRequest(WebKitWebSrc* src, DataMutexLocker<WebKitWeb
     if (priv->httpMethod)
         request.setHTTPMethod(priv->httpMethod.span());
 
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     // The length of the response must be the length of the data the source
     // receives, which a compressed response's is not.
     if (!priv->compress)
@@ -883,7 +883,7 @@ static gboolean webKitWebSrcUnLockStop(GstBaseSrc* baseSrc)
 
 static bool urlHasSupportedProtocol(const URL& url)
 {
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     return url.isValid();
 #else
     return url.isValid() && (url.protocolIsInHTTPFamily() || url.protocolIsBlob());
@@ -899,7 +899,7 @@ static GstURIType webKitWebSrcUriGetType(GType)
 
 const gchar* const* webKitWebSrcGetProtocols(GType)
 {
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     static std::array<const char*, 5> protocols { "http", "https", "blob", "webkit-resource" };
 #else
     static std::array<const char*, 4> protocols { "http", "https", "blob" };
@@ -909,7 +909,7 @@ const gchar* const* webKitWebSrcGetProtocols(GType)
 
 static URL convertPlaybinURI(String&& uriString)
 {
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     if (uriString.startsWith(webkitWebSrcResourceProtocolPrefix))
         return URL { uriString.substring(webkitWebSrcResourceProtocolPrefix.length()) };
 #endif

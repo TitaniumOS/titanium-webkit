@@ -3046,7 +3046,7 @@ bool RenderLayerBacking::updateMaskingLayer(bool hasMask, bool hasClipPath)
             if (!GraphicsLayer::supportsLayerType(GraphicsLayer::Type::Shape))
                 return true;
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
             Ref settings = renderer().settings();
             if (!settings->useSkiaForComposition())
                 return true;
@@ -3694,7 +3694,7 @@ bool RenderLayerBacking::isDirectlyCompositedImage() const
     if (m_owningLayer.behavesAsFixed() && m_graphicsLayer->allowsBackingStoreDetaching())
         return false;
 
-#if (PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE))
+#if (PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE))
         // GTK and WPE ports don't support rounded rect clipping at TextureMapper level, so they cannot
         // directly composite images that have border-radius propery. Draw them as non directly composited
         // content instead. See https://bugs.webkit.org/show_bug.cgi?id=174157.

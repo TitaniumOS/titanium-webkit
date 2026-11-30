@@ -105,7 +105,7 @@ using WebCore::ScrollOffset = WebCore::IntPoint;
     String paragraphContextForCandidateRequest;
     String stringForCandidateRequest;
 #endif
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     String surroundingContext;
     uint64_t surroundingContextCursorPosition;
     uint64_t surroundingContextSelectionPosition;
@@ -117,7 +117,7 @@ using WebCore::ScrollOffset = WebCore::IntPoint;
 
 [Nested] struct WebKit::EditorState::VisualData {
     Markable<WebCore::FrameIdentifier> rootFrameID;
-#if PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     WebCore::IntRect caretRectAtStart;
 #endif
 #if PLATFORM(COCOA)

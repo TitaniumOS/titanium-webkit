@@ -741,7 +741,7 @@ void WebEditorClient::didChangeSelectionForAccessibility()
 
 void WebEditorClient::setInputMethodState(Element* element)
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     if (RefPtr page = m_page.get())
         page->setInputMethodState(element);
 #else

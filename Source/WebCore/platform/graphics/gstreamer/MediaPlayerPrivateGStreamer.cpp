@@ -1252,7 +1252,7 @@ void MediaPlayerPrivateGStreamer::setPlaybinURL(const URL& url)
 
     m_url = URL { cleanURLString };
     GST_INFO_OBJECT(pipeline(), "Load %s", m_url.string().utf8().data());
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     // File and embedder-handled URLs are read by the page's resource loader:
     // the web process's sandbox does not see every file the page may read.
     if (!m_url.protocolIsInHTTPFamily() && !m_url.protocolIsBlob() && !m_url.protocolIsData() && !m_url.protocolIs("mediasourceblob"_s) && !m_url.protocolIs("mediastream"_s)) {

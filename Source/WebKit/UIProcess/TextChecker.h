@@ -68,7 +68,7 @@ public:
     static void toggleSubstitutionsPanelIsShowing();
 #endif
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     static void setSpellCheckingLanguages(const Vector<String>&);
     static Vector<String> loadedSpellCheckingLanguages();
 #endif

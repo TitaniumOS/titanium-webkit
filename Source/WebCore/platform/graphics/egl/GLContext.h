@@ -25,7 +25,7 @@
 #include <wtf/TZoneMalloc.h>
 #include <wtf/ThreadSafeWeakPtr.h>
 
-#if !PLATFORM(CUTEFISH) && !PLATFORM(GTK) && !PLATFORM(WPE)
+#if !PLATFORM(TITANIUM) && !PLATFORM(GTK) && !PLATFORM(WPE)
 #include <EGL/eglplatform.h>
 typedef EGLNativeWindowType GLNativeWindowType;
 #else

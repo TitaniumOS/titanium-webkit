@@ -432,8 +432,8 @@ inline WKStorageBlockingPolicy toAPI(WebCore::StorageBlockingPolicy policy)
 
 } // namespace WebKit
 
-#if defined(BUILDING_CUTEFISH__)
-#include "WKAPICastCutefish.h"
+#if defined(BUILDING_TITANIUM__)
+#include "WKAPICastTitanium.h"
 #endif
 
 #if defined(BUILDING_GTK__)

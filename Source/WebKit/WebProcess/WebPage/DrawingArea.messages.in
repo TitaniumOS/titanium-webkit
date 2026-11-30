@@ -49,7 +49,7 @@ messages -> DrawingArea {
     AcceleratedAnimationDidEnd(WebCore::PlatformLayerIdentifier layerID, String key)
 #endif
 
-#if PLATFORM(COCOA) || PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(COCOA) || PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     DispatchAfterEnsuringDrawing() -> () CallWithReplyID
 #endif
 

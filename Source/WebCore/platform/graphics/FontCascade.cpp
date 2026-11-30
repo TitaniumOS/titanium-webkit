@@ -380,7 +380,7 @@ float FontCascade::width(CodePath codePathToUse, const TextRun& run, SingleThrea
 
 NEVER_INLINE float FontCascade::widthForSimpleTextSlow(StringView text, TextDirection textDirection, GlyphGeometryCacheEntry* cacheEntry) const
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     TextRun run { text, 0, 0, ExpansionBehavior::defaultBehavior(), textDirection, false, false };
     float result = width(CodePath::Simple, run);
 #else
@@ -672,7 +672,7 @@ bool FontCascade::shouldDisableFontSubpixelAntialiasingForTesting()
 
 bool FontCascade::canHandleRunAsSimpleText(const TextRun& run, unsigned from, unsigned to) const
 {
-#if !PLATFORM(CUTEFISH) && !PLATFORM(GTK) && !PLATFORM(WPE) && !USE(FREETYPE)
+#if !PLATFORM(TITANIUM) && !PLATFORM(GTK) && !PLATFORM(WPE) && !USE(FREETYPE)
     // FIXME: Use the fast code path once it handles partial runs with kerning and ligatures. See http://webkit.org/b/100050
     return !((enableKerning() || requiresShaping()) && (from || to != run.length()));
 #else
@@ -683,7 +683,7 @@ bool FontCascade::canHandleRunAsSimpleText(const TextRun& run, unsigned from, un
 #endif
 }
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 bool FontCascade::shouldUseComplexTextControllerForSimpleText() const
 {
     // For ports that doesn't implement Font::applyTransforms, we can only use WidthIterator when we know for sure

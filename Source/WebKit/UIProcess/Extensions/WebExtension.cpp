@@ -2364,7 +2364,7 @@ void WebExtension::populateCommandsIfNeeded()
 #if PLATFORM(MAC) || PLATFORM(IOS_FAMILY)
                 const auto macPlatform = "mac"_s;
                 const auto iosPlatform = "ios"_s;
-#elif PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#elif PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
                 const auto linuxPlatform = "linux"_s;
 #endif
                 const auto defaultPlatform = "default"_s;
@@ -2374,7 +2374,7 @@ void WebExtension::populateCommandsIfNeeded()
                 platformShortcut = !suggestedKeyObject->getString(macPlatform).isEmpty() ? suggestedKeyObject->getString(macPlatform) : suggestedKeyObject->getString(iosPlatform);
 #elif PLATFORM(IOS_FAMILY)
                 platformShortcut = !suggestedKeyObject->getString(iosPlatform).isEmpty() ? suggestedKeyObject->getString(iosPlatform) : suggestedKeyObject->getString(macPlatform);
-#elif PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#elif PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
                 platformShortcut = suggestedKeyObject->getString(linuxPlatform);
 #endif
                 if (platformShortcut.isEmpty())

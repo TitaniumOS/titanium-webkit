@@ -1,6 +1,6 @@
-# Cutefish WebKit
+# Titanium WebKit
 
-The web engine of the Cutefish desktop: a WebKit port based on WPE WebKit
+The web engine of the Titanium desktop: a WebKit port based on WPE WebKit
 2.54.2. WebCore, JavaScriptCore and the multi-process WebKit model are
 upstream WebKit on GLib's event loop, as in GTK and WPE; the port adds the
 curl network backend, Skia rendering into DMA-BUF buffers and a C API that
@@ -36,7 +36,7 @@ that stay on the GPU.
 ## Build
 
 ```shell
-cmake -S . -B build -G Ninja -DPORT=Cutefish -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build -G Ninja -DPORT=Titanium -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 sudo cmake --install build
 ```
@@ -45,16 +45,16 @@ A full build takes about 13 CPU hours; allow 2 GB of memory per job.
 
 ## Use
 
-Applications link `libcutefish-webkit`, which holds both WebKit's and
+Applications link `libtitanium-webkit`, which holds both WebKit's and
 JavaScriptCore's C APIs, through pkg-config:
 
 ```shell
-pkg-config --cflags --libs cutefish-webkit
+pkg-config --cflags --libs titanium-webkit
 ```
 
 The port's own API is in `<WebKit/WKView.h>`, `<WebKit/WKViewClient.h>` and
 `<WebKit/WKContextSandbox.h>`.
-The web and network processes are installed in `libexec/cutefish-webkit/`.
+The web and network processes are installed in `libexec/titanium-webkit/`.
 
 The tree is upstream's `wpewebkit-2.54.2` sources with the port applied.
 

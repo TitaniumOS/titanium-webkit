@@ -25,7 +25,7 @@
 
 #pragma once
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 
 #include "FontRenderOptions.h"
 #include <optional>
@@ -103,5 +103,5 @@ private:
 
 } // namespace WebCore
 
-#endif // PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#endif // PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 

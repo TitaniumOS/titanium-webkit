@@ -103,9 +103,9 @@
 #include <wtf/PlatformEnablePlayStation.h>
 #endif
 
-/* --------- Cutefish port --------- */
-#if PLATFORM(CUTEFISH)
-#include <wtf/PlatformEnableCutefish.h>
+/* --------- Titanium port --------- */
+#if PLATFORM(TITANIUM)
+#include <wtf/PlatformEnableTitanium.h>
 #endif
 
 /* --------- GTK/WPE port --------- */
@@ -305,7 +305,7 @@
 /* Enable IPC testing on all ASAN builds and debug builds. Enable it in GLib ports when assertions are enabled. */
 /* In GLib ports, only enable for GCC builds, as this is what we currently test in EWS and clang-18 is significantly */
 /* slow to build when IPC testing is enabled. */
-#if ((ASAN_ENABLED || !defined(NDEBUG)) && PLATFORM(COCOA)) || (ASSERT_ENABLED && (PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)) && COMPILER(GCC))
+#if ((ASAN_ENABLED || !defined(NDEBUG)) && PLATFORM(COCOA)) || (ASSERT_ENABLED && (PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)) && COMPILER(GCC))
 #define ENABLE_IPC_TESTING_API 1
 #endif
 #endif

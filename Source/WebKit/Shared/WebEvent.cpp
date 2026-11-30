@@ -37,7 +37,7 @@ namespace WebKit {
 
 WTF_MAKE_TZONE_ALLOCATED_IMPL(WebEvent);
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 static uintptr_t generateSignpostIdentifier()
 {
     static std::atomic<uintptr_t> identifier;
@@ -59,7 +59,7 @@ WebEvent::WebEvent(WebEventType type, OptionSet<WebEventModifier> modifiers, Mon
     , m_modifiers(modifiers)
     , m_timestamp(timestamp)
     , m_authorizationToken(authorizationToken)
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     , m_signpostIdentifier(generateSignpostIdentifier())
 #endif
 {
@@ -70,7 +70,7 @@ WebEvent::WebEvent(WebEventType type, OptionSet<WebEventModifier> modifiers, Mon
     , m_modifiers(modifiers)
     , m_timestamp(timestamp)
     , m_authorizationToken(WTF::UUID::createVersion4())
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     , m_signpostIdentifier(generateSignpostIdentifier())
 #endif
 {

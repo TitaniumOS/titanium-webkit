@@ -243,7 +243,7 @@ void NetworkDataTaskCurl::curlDidFailWithError(CurlRequest& request, ResourceErr
     }
 
     if (isDownload()) {
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
         // A download that wrote something keeps it, for the embedder to go
         // on with; its resume data is the file's path.
         if (!m_client && m_downloadDestinationFile) {

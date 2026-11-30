@@ -72,7 +72,7 @@ void XRCylinderLayer::setAspectRatio(float ratio)
 
 void XRCylinderLayer::fillInTypeSpecificDeviceLayerData(PlatformXR::DeviceLayer& layerData) const
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     layerData.cylinderLayerData = {
         .radius = m_radius,
         .centralAngle = m_centralAngle,

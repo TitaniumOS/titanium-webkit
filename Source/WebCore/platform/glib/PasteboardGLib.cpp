@@ -51,8 +51,8 @@ static ASCIILiteral pasteboardCustomDataType()
     return PasteboardCustomData::gtkType();
 #elif PLATFORM(WPE)
     return PasteboardCustomData::wpeType();
-#elif PLATFORM(CUTEFISH)
-    return PasteboardCustomData::cutefishType();
+#elif PLATFORM(TITANIUM)
+    return PasteboardCustomData::titaniumType();
 #endif
 }
 

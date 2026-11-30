@@ -78,7 +78,7 @@ struct Capabilities {
     std::optional<String> targetAddr;
     std::optional<int> targetPort;
     std::optional<uint64_t> processID;
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     std::optional<String> browserBinary;
     std::optional<Vector<String>> browserArguments;
     std::optional<Vector<std::pair<String, String>>> certificates;

@@ -27,7 +27,7 @@
 #include "config.h"
 #include "SystemSettingsManager.h"
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 #include "SystemSettingsManagerMessages.h"
 #include "WebProcess.h"
 #include "WebProcessCreationParameters.h"
@@ -107,4 +107,4 @@ void SystemSettingsManager::didChange(const SystemSettings::State& state)
 
 } // namespace WebKit
 
-#endif // PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#endif // PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)

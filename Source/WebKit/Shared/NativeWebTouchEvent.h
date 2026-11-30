@@ -77,7 +77,7 @@ public:
     NativeWebTouchEvent(WPEEvent*, Vector<WebPlatformTouchPoint>&&);
     WPEEvent* nativeEvent() const { return m_nativeEvent.get(); }
 #endif
-#elif PLATFORM(CUTEFISH)
+#elif PLATFORM(TITANIUM)
     explicit NativeWebTouchEvent(WebTouchEvent&&);
 #elif PLATFORM(WIN)
     NativeWebTouchEvent();

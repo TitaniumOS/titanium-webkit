@@ -52,7 +52,7 @@ private:
     // ScrollingEffectsControllerClient.
     bool scrollAnimationEnabled() const final { return m_scrollAnimatorEnabled; }
 
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     bool handleOverscroll(const PlatformWheelEvent&);
     bool m_overscrolled { false };
 #endif

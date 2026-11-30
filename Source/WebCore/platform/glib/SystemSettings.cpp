@@ -26,7 +26,7 @@
 #include "config.h"
 #include "SystemSettings.h"
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
 
 namespace WebCore {
 
@@ -168,4 +168,4 @@ void SystemSettings::removeObserver(void* context)
 
 } // namespace WebCore
 
-#endif // PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#endif // PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)

@@ -278,7 +278,7 @@ public:
     void updateEnableKerning() { m_enableKerning = computeEnableKerning(); }
     void updateRequiresShaping() { m_requiresShaping = computeRequiresShaping(); }
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
     bool shouldUseComplexTextControllerForSimpleText() const;
 #endif
 
@@ -317,7 +317,7 @@ private:
             return true;
         case CodePath::Simple:
         case CodePath::SimpleWithGlyphOverflow:
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || PLATFORM(WPE)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || PLATFORM(WPE)
             return shouldUseComplexTextControllerForSimpleText();
 #else
             return false;

@@ -283,8 +283,8 @@ else ()
     message(STATUS "  Assertions disabled, USE_CXX_STDLIB_ASSERTIONS=${USE_CXX_STDLIB_ASSERTIONS}")
 endif ()
 
-# GTK, WPE and Cutefish use the GNU installation directories as defaults.
-if (NOT PORT STREQUAL "GTK" AND NOT PORT STREQUAL "WPE" AND NOT PORT STREQUAL "Cutefish")
+# GTK, WPE and Titanium use the GNU installation directories as defaults.
+if (NOT PORT STREQUAL "GTK" AND NOT PORT STREQUAL "WPE" AND NOT PORT STREQUAL "Titanium")
     set(LIB_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/lib" CACHE PATH "Absolute path to library installation directory")
     set(EXEC_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/bin" CACHE PATH "Absolute path to executable installation directory")
     set(LIBEXEC_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/bin" CACHE PATH "Absolute path to install executables executed by the library")

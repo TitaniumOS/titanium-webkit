@@ -94,7 +94,7 @@ enum class TargetContents : bool {
 };
 
 class AcceleratedSurface final : public ThreadSafeRefCountedAndCanMakeThreadSafeWeakPtr<AcceleratedSurface, WTF::DestructionThread::MainRunLoop>, public CanMakeThreadSafeCheckedPtr<AcceleratedSurface>
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
     , public IPC::MessageReceiver
 #endif
 {
@@ -109,7 +109,7 @@ public:
     static Ref<AcceleratedSurface> create(WebPage&, Function<void()>&& frameCompleteHandler, RenderingPurpose, bool useSkia);
     ~AcceleratedSurface();
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
     void ref() const final { ThreadSafeRefCountedAndCanMakeThreadSafeWeakPtr::ref(); }
     void deref() const final { ThreadSafeRefCountedAndCanMakeThreadSafeWeakPtr::deref(); }
 #endif
@@ -118,7 +118,7 @@ public:
     uint64_t surfaceID() const { return m_id; }
     bool shouldPaintMirrored() const;
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
     bool usesGL() const { return m_renderingPurpose == RenderingPurpose::Composited || m_hardwareAccelerationEnabled; }
 #elif PLATFORM(WPE)
     constexpr bool usesGL() const { return true; }
@@ -163,14 +163,14 @@ private:
     AcceleratedSurface(WebPage&, Function<void()>&& frameCompleteHandler, RenderingPurpose, bool useSkia);
 
     RenderingPurpose renderingPurpose() const { return m_renderingPurpose; }
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
     bool hardwareAccelerationEnabled() const { return m_hardwareAccelerationEnabled; }
 #endif
     bool useSkia() const { return m_useSkia; }
     bool isOpaque() const;
     std::optional<WebCore::Color> backgroundColor();
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
     // IPC::MessageReceiver.
     void didReceiveMessage(IPC::Connection&, IPC::Decoder&) override;
 
@@ -227,7 +227,7 @@ private:
         sk_sp<SkSurface> m_skiaSurface;
     };
 
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
     class RenderTargetShareableBuffer : public RenderTarget {
         WTF_MAKE_TZONE_ALLOCATED(RenderTargetShareableBuffer);
     public:
@@ -338,7 +338,7 @@ private:
 
         Ref<WebCore::BitmapTexture> m_texture;
     };
-#endif // PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#endif // PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
 
 #if USE(WPE_RENDERER)
     class RenderTargetWPEBackend final : public RenderTarget {
@@ -365,7 +365,7 @@ private:
 
         enum class Type {
             Invalid,
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
 #if USE(GBM) || OS(ANDROID)
             EGLImage,
 #endif
@@ -396,7 +396,7 @@ private:
         }
 #endif
 
-#if (PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)) && (USE(GBM) || OS(ANDROID))
+#if (PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)) && (USE(GBM) || OS(ANDROID))
         void setupBufferFormat();
 #endif
 
@@ -417,7 +417,7 @@ private:
         Vector<std::unique_ptr<RenderTarget>, s_maximumBuffers> m_freeTargets;
         Vector<std::unique_ptr<RenderTarget>, s_maximumBuffers> m_lockedTargets;
         bool m_initialTargetsCreated { false };
-#if (PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)) && (USE(GBM) || OS(ANDROID))
+#if (PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)) && (USE(GBM) || OS(ANDROID))
         mutable Lock m_bufferFormatLock;
         BufferFormat m_bufferFormat WTF_GUARDED_BY_LOCK(m_bufferFormatLock);
         bool m_bufferFormatChanged WTF_GUARDED_BY_LOCK(m_bufferFormatLock) { false };
@@ -482,12 +482,12 @@ private:
     bool m_useSkia { false };
     uint64_t m_id { 0 };
     RenderingPurpose m_renderingPurpose { RenderingPurpose::Composited };
-#if PLATFORM(CUTEFISH) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+#if PLATFORM(TITANIUM) || PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
     bool m_hardwareAccelerationEnabled { true };
 #endif
     mutable Lock m_backgroundColorLock;
     std::optional<WebCore::Color> m_backgroundColor WTF_GUARDED_BY_LOCK(m_backgroundColorLock);
-#if PLATFORM(CUTEFISH)
+#if PLATFORM(TITANIUM)
     std::optional<WebCore::Color> m_underPageBackgroundColor WTF_GUARDED_BY_LOCK(m_backgroundColorLock);
 #endif
     SwapChain m_swapChain;

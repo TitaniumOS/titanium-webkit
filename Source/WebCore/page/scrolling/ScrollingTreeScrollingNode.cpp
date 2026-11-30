@@ -277,7 +277,7 @@ FloatPoint ScrollingTreeScrollingNode::clampedCurrentScrollOffset() const
 
 bool ScrollingTreeScrollingNode::eventCanScrollContents(const PlatformWheelEvent& wheelEvent) const
 {
-#if PLATFORM(CUTEFISH) || PLATFORM(WPE) || PLATFORM(GTK)
+#if PLATFORM(TITANIUM) || PLATFORM(WPE) || PLATFORM(GTK)
     // In case of GTK and WPE the end of momentum scroll events always have a delta of 0.
     if (wheelEvent.isEndOfNonMomentumScroll())
         return true;
